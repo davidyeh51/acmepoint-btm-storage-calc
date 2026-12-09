@@ -1,0 +1,93 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Process Ribbon Chevron Flow (Top Half) -->
+            <!-- Step 1 -->
+            <path d="M0 24 L268 24 L294 84 L268 144 L0 144 Z" fill="#005EB8"/>
+            <text x="26" y="58" fill="#BAE6FD" font-size="12" font-weight="800">STEP 01 ｜ 現場收件</text>
+            <text x="26" y="88" fill="#ffffff" font-size="18" font-weight="900">拖曳上傳台電數據</text>
+            <text x="26" y="114" fill="#E6F0FA" font-size="12">AMI 15分/逐時 CSV / Excel</text>
+            <text x="26" y="132" fill="#E6F0FA" font-size="12">＋客戶電費單 PDF 直傳雲端</text>
+
+            <!-- Step 2 -->
+            <path d="M284 24 L562 24 L588 84 L562 144 L284 144 L310 84 Z" fill="#0A2540"/>
+            <text x="330" y="58" fill="#BAE6FD" font-size="12" font-weight="800">STEP 02 ｜ 自動診斷</text>
+            <text x="330" y="88" fill="#ffffff" font-size="18" font-weight="900">24H 負載聚類解析</text>
+            <text x="330" y="114" fill="#E6F0FA" font-size="12">計算 Peak 尖峰與 Base 底載</text>
+            <text x="330" y="132" fill="#E6F0FA" font-size="12">自動推薦契約容量與機台數</text>
+
+            <!-- Step 3 -->
+            <path d="M578 24 L856 24 L882 84 L856 144 L578 144 L604 84 Z" fill="#0A2540"/>
+            <text x="624" y="58" fill="#7dd3fc" font-size="12" font-weight="800">STEP 03 ｜ 矩陣精算</text>
+            <text x="624" y="88" fill="#ffffff" font-size="18" font-weight="900">6×3 IRR ＆ 15年 DCF</text>
+            <text x="624" y="114" fill="#e0f2fe" font-size="12">百毫秒生成 18 組策略熱圖</text>
+            <text x="624" y="132" fill="#e0f2fe" font-size="12">即時呈現 15 年自由現金流</text>
+
+            <!-- Step 4 (AMBER HERO) -->
+            <path d="M872 24 L1158 24 L1184 84 L1158 144 L872 144 L898 84 Z" fill="#d97706"/>
+            <text x="918" y="58" fill="#fef3c7" font-size="12" font-weight="800">STEP 04 ｜ 交付融資</text>
+            <text x="918" y="88" fill="#ffffff" font-size="18" font-weight="900">雲端存檔 ＆ Excel 匯出</text>
+            <text x="918" y="114" fill="#fffbeb" font-size="12">寫入 Supabase 提案資料庫</text>
+            <text x="918" y="132" fill="#fffbeb" font-size="12">一鍵匯出 18 分頁融資活頁簿</text>
+
+            <!-- Bottom Cards: Platform Architecture & Live Demo Link -->
+            <rect x="0" y="176" width="380" height="328" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="24" y="210" fill="#005EB8" font-size="14" font-weight="800">⚡ 100% 獨立可控算力核心</text>
+            <line x1="24" y1="226" x2="356" y2="226" stroke="#D8E0E9"/>
+            <text x="24" y="258" fill="#051C2C" font-size="13" font-weight="700">• 零帳號過期與連線限制</text>
+            <text x="24" y="280" fill="#475569" font-size="12">  GitHub Pages 雲端直開，亦支援完全離線運作</text>
+            <text x="24" y="314" fill="#051C2C" font-size="13" font-weight="700">• 跨裝置免設定團隊分享</text>
+            <text x="24" y="336" fill="#475569" font-size="12">  一鍵產生加密連線連結，同事點開即同步提案庫</text>
+            <text x="24" y="370" fill="#051C2C" font-size="13" font-weight="700">• 下一步升級：8,760 小時蒙地卡羅模擬</text>
+            <text x="24" y="392" fill="#475569" font-size="12">  對接案場全年 15 分鐘歷史電表，提升融資核貸率</text>
+            <rect x="24" y="424" width="332" height="58" rx="10" fill="#E6F0FA" stroke="#BAE6FD"/>
+            <text x="40" y="448" fill="#005EB8" font-size="11.5" font-weight="800">線上正式網址 (HTTPS)：</text>
+            <text x="40" y="468" fill="#0A2540" font-size="11" font-weight="600">davidyeh51.github.io/acmepoint-btm-storage-calc/</text>
+
+            <!-- Center & Right: Live Platform Mockup Preview -->
+            <rect x="402" y="176" width="782" height="328" rx="14" fill="#051C2C" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Browser Chrome Bar -->
+            <rect x="402" y="176" width="782" height="36" rx="14" fill="#1e293b"/>
+            <rect x="402" y="198" width="782" height="14" fill="#1e293b"/>
+            <circle cx="426" cy="194" r="5" fill="#ef4444"/>
+            <circle cx="444" cy="194" r="5" fill="#f59e0b"/>
+            <circle cx="462" cy="194" r="5" fill="#10b981"/>
+            <rect x="488" y="185" width="440" height="18" rx="9" fill="#051C2C"/>
+            <text x="708" y="198" text-anchor="middle" fill="#94a3b8" font-size="10.5">https://davidyeh51.github.io/acmepoint-btm-storage-calc/</text>
+
+            <!-- Mini UI Preview inside Mockup -->
+            <!-- Sidebar -->
+            <rect x="418" y="226" width="142" height="262" rx="8" fill="#ffffff"/>
+            <rect x="430" y="240" width="26" height="26" rx="6" fill="#005EB8"/>
+            <text x="443" y="258" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">A</text>
+            <text x="464" y="252" fill="#051C2C" font-size="10" font-weight="800">ACMEPOINT</text>
+            <text x="464" y="263" fill="#64748b" font-size="8">6692 算力平台</text>
+            <rect x="428" y="280" width="122" height="24" rx="5" fill="#E6F0FA"/>
+            <text x="438" y="296" fill="#005EB8" font-size="10" font-weight="700">● 儲能效益試算</text>
+            <text x="438" y="324" fill="#64748b" font-size="10">○ 團隊提案庫</text>
+            <text x="438" y="348" fill="#64748b" font-size="10">○ 上傳客戶數據</text>
+            <text x="438" y="372" fill="#64748b" font-size="10">○ 標準業務簡報</text>
+            <rect x="428" y="438" width="122" height="38" rx="6" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="489" y="454" text-anchor="middle" fill="#005EB8" font-size="9.5" font-weight="700">Supabase BaaS</text>
+            <text x="489" y="468" text-anchor="middle" fill="#64748b" font-size="8.5">RLS 提案庫＋PDF存檔</text>
+
+            <!-- Main Panel Mockup -->
+            <rect x="574" y="226" width="594" height="84" rx="10" fill="#051C2C" stroke="#00A3E0" stroke-width="1"/>
+            <text x="594" y="254" fill="#7DD3FC" font-size="11" font-weight="700">業務即插即用 ｜ 拖曳客戶台電 CSV / 電費單 PDF</text>
+            <text x="594" y="278" fill="#ffffff" font-size="15" font-weight="800">✓ 已解析 1,000kW 典型大戶 ➔ 自動推薦 2 台標準儲能櫃</text>
+            <rect x="1010" y="246" width="140" height="40" rx="8" fill="#00A3E0"/>
+            <text x="1080" y="271" text-anchor="middle" fill="#051C2C" font-size="12" font-weight="900">前往試算 IRR →</text>
+
+            <!-- Bottom 2 Cards in Mockup -->
+            <rect x="574" y="324" width="290" height="164" rx="10" fill="#ffffff"/>
+            <text x="592" y="350" fill="#051C2C" font-size="12" font-weight="800">即時 6×3 IRR 矩陣引擎</text>
+            <rect x="592" y="366" width="254" height="24" rx="4" fill="#D8E0E9"/><text x="602" y="382" fill="#475569" font-size="10.5">純套利：20.35%</text>
+            <rect x="592" y="396" width="254" height="24" rx="4" fill="#BAE6FD"/><text x="602" y="412" fill="#0A2540" font-size="10.5" font-weight="700">套利＋聚合備轉：35.89%</text>
+            <rect x="592" y="426" width="254" height="36" rx="6" fill="#005EB8"/><text x="602" y="449" fill="#ffffff" font-size="12" font-weight="900">全策略最優解：44.81% (2.3年回本)</text>
+
+            <rect x="878" y="324" width="290" height="164" rx="10" fill="#ffffff"/>
+            <text x="896" y="350" fill="#051C2C" font-size="12" font-weight="800">一鍵輸出融資級交付物</text>
+            <text x="896" y="382" fill="#334155" font-size="11.5">📊 18 分頁完整財務活頁簿 (.xlsx)</text>
+            <text x="896" y="408" fill="#334155" font-size="11.5">☁️ Supabase 提案庫跨團隊檢索</text>
+            <text x="896" y="434" fill="#334155" font-size="11.5">📄 客戶電費單永久關聯存證</text>
+            <text x="896" y="464" fill="#d97706" font-size="11.5" font-weight="800">★ 簡報結束可直接點擊下方切換 Live Demo</text>
+          </svg>

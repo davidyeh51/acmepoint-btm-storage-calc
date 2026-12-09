@@ -1,0 +1,125 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Top Row: 4 Hardware KPI Cards -->
+            <rect x="0" y="6" width="282" height="106" rx="12" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="22" y="34" fill="#64748b" font-size="12" font-weight="700">單櫃額定功率 (PCS)</text>
+            <text x="22" y="76" fill="#005EB8" font-size="32" font-weight="900">125 <tspan font-size="16" font-weight="700">kW</tspan></text>
+            <text x="22" y="98" fill="#64748b" font-size="11">雙向變流器・毫秒級切換響應</text>
+
+            <rect x="300" y="6" width="282" height="106" rx="12" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="322" y="34" fill="#64748b" font-size="12" font-weight="700">單櫃額定電量 (LFP BESS)</text>
+            <text x="322" y="76" fill="#005EB8" font-size="32" font-weight="900">261 <tspan font-size="16" font-weight="700">kWh</tspan></text>
+            <text x="322" y="98" fill="#64748b" font-size="11">標準 2.088 小時放電・吻合 DR 2h</text>
+
+            <rect x="600" y="6" width="282" height="106" rx="12" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="622" y="34" fill="#64748b" font-size="12" font-weight="700">系統充放電轉換效率 (RTE)</text>
+            <text x="622" y="76" fill="#0A2540" font-size="32" font-weight="900">90.0<tspan font-size="18" font-weight="700">%</tspan></text>
+            <text x="622" y="98" fill="#64748b" font-size="11">含變壓器、PCS 與電池內部損耗</text>
+
+            <rect x="900" y="6" width="284" height="106" rx="12" fill="#E6F0FA" stroke="#005EB8" stroke-width="1.5"/>
+            <text x="922" y="34" fill="#005EB8" font-size="12" font-weight="700">基準造價 (CAPEX)</text>
+            <text x="922" y="76" fill="#051C2C" font-size="30" font-weight="900">5,000 <tspan font-size="14" font-weight="700">元/kWh</tspan></text>
+            <text x="922" y="98" fill="#005EB8" font-size="11" font-weight="600">含儲能櫃、PCS、EMS、土建消防</text>
+
+            <!-- Bottom Left: Modular Scaling (1 vs 2 vs 3 Units) -->
+            <rect x="0" y="130" width="600" height="380" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="26" y="164" fill="#051C2C" font-size="15" font-weight="800">積木式整倍數擴充配置（依契約容量與廠區空間彈性選配）</text>
+
+            <!-- 1 Unit -->
+            <rect x="24" y="188" width="172" height="296" rx="12" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="110" y="216" text-anchor="middle" fill="#475569" font-size="14" font-weight="800">1 台標準櫃</text>
+            <!-- 1 Cabinet Icon -->
+            <rect x="86" y="236" width="48" height="72" rx="6" fill="#94a3b8"/>
+            <rect x="94" y="248" width="32" height="8" rx="2" fill="#D8E0E9"/>
+            <rect x="94" y="262" width="32" height="8" rx="2" fill="#D8E0E9"/>
+            <rect x="94" y="276" width="32" height="8" rx="2" fill="#D8E0E9"/>
+            <text x="110" y="334" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">125 kW</text>
+            <text x="110" y="354" text-anchor="middle" fill="#64748b" font-size="13" font-weight="600">261 kWh</text>
+            <line x1="44" y1="372" x2="176" y2="372" stroke="#D8E0E9"/>
+            <text x="110" y="396" text-anchor="middle" fill="#475569" font-size="11.5">最優 IRR：46.22%</text>
+            <text x="110" y="418" text-anchor="middle" fill="#64748b" font-size="11">吃滿最肥沃尖峰價差</text>
+            <text x="110" y="446" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">適用：500–800kW</text>
+            <text x="110" y="464" text-anchor="middle" fill="#64748b" font-size="10.5">單班/機械加工廠</text>
+
+            <!-- 2 Units (HERO RECOMMENDED) -->
+            <rect x="214" y="182" width="176" height="306" rx="12" fill="#E6F0FA" stroke="#005EB8" stroke-width="2.2"/>
+            <rect x="250" y="170" width="104" height="22" rx="11" fill="#005EB8"/>
+            <text x="302" y="185" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">★ 黃金平衡推薦</text>
+            <text x="302" y="216" text-anchor="middle" fill="#005EB8" font-size="15" font-weight="900">2 台標準櫃</text>
+            <!-- 2 Cabinets Icon -->
+            <rect x="252" y="236" width="46" height="72" rx="6" fill="#005EB8"/>
+            <rect x="260" y="248" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="260" y="262" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="260" y="276" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="306" y="236" width="46" height="72" rx="6" fill="#005EB8"/>
+            <rect x="314" y="248" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="314" y="262" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="314" y="276" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <text x="302" y="334" text-anchor="middle" fill="#051C2C" font-size="16" font-weight="900">250 kW</text>
+            <text x="302" y="354" text-anchor="middle" fill="#005EB8" font-size="13.5" font-weight="800">522 kWh</text>
+            <line x1="234" y1="372" x2="370" y2="372" stroke="#BAE6FD"/>
+            <text x="302" y="396" text-anchor="middle" fill="#005EB8" font-size="12" font-weight="800">最優 IRR：44.81%</text>
+            <text x="302" y="418" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="600">年收益破 200 萬 / NPV 佳</text>
+            <text x="302" y="446" text-anchor="middle" fill="#005EB8" font-size="11.5" font-weight="800">適用：800–1,500kW</text>
+            <text x="302" y="464" text-anchor="middle" fill="#334155" font-size="10.5">典型用電大戶首選</text>
+
+            <!-- 3 Units -->
+            <rect x="408" y="188" width="170" height="296" rx="12" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="493" y="216" text-anchor="middle" fill="#475569" font-size="14" font-weight="800">3 台標準櫃</text>
+            <!-- 3 Cabinets Icon -->
+            <rect x="434" y="236" width="34" height="72" rx="5" fill="#0A2540"/>
+            <rect x="476" y="236" width="34" height="72" rx="5" fill="#0A2540"/>
+            <rect x="518" y="236" width="34" height="72" rx="5" fill="#0A2540"/>
+            <text x="493" y="334" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">375 kW</text>
+            <text x="493" y="354" text-anchor="middle" fill="#64748b" font-size="13" font-weight="600">783 kWh</text>
+            <line x1="428" y1="372" x2="558" y2="372" stroke="#D8E0E9"/>
+            <text x="493" y="396" text-anchor="middle" fill="#475569" font-size="11.5">最優 IRR：42.84%</text>
+            <text x="493" y="418" text-anchor="middle" fill="#64748b" font-size="11">規模化補助最高 391 萬</text>
+            <text x="493" y="446" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">適用：1,500kW+</text>
+            <text x="493" y="464" text-anchor="middle" fill="#64748b" font-size="10.5">半導體/化纖義務大戶</text>
+
+            <!-- Bottom Right: 15-Year SOH Battery Degradation Curve -->
+            <rect x="620" y="130" width="564" height="380" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="646" y="164" fill="#051C2C" font-size="15" font-weight="800">保守財務假設：15 年 LFP 電池容量衰減曲線 (SOH)</text>
+            <text x="646" y="184" fill="#64748b" font-size="12">第 1 年 0% 衰減；第 2–15 年每年等額衰減 2.0%，第 15 年仍保有 72% 容量</text>
+
+            <!-- Axes -->
+            <line x1="680" y1="430" x2="1146" y2="430" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="680" y1="220" x2="680" y2="430" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Horizontal grid -->
+            <line x1="680" y1="230" x2="1146" y2="230" stroke="#f1f5f9"/>
+            <line x1="680" y1="296" x2="1146" y2="296" stroke="#f1f5f9"/>
+            <line x1="680" y1="363" x2="1146" y2="363" stroke="#f1f5f9"/>
+
+            <text x="670" y="234" text-anchor="end" fill="#64748b" font-size="11">100%</text>
+            <text x="670" y="300" text-anchor="end" fill="#64748b" font-size="11">85%</text>
+            <text x="670" y="367" text-anchor="end" fill="#64748b" font-size="11">70%</text>
+            <text x="670" y="434" text-anchor="end" fill="#64748b" font-size="11">55%</text>
+
+            <!-- Area Under SOH Curve -->
+            <path d="M680 230 L713 230 L1146 354 L1146 430 L680 430 Z" fill="#E6F0FA" opacity="0.5"/>
+            <!-- SOH Line -->
+            <path d="M680 230 L713 230 L1146 354" fill="none" stroke="#005EB8" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Key Points -->
+            <circle cx="713" cy="230" r="5" fill="#005EB8"/>
+            <text x="722" y="218" fill="#005EB8" font-size="12" font-weight="800">Y1: 100%</text>
+
+            <circle cx="914" cy="288" r="5" fill="#0A2540"/>
+            <text x="920" y="274" fill="#0A2540" font-size="12" font-weight="700">Y7 (貸款結清): 88%</text>
+
+            <circle cx="1146" cy="354" r="6" fill="#d97706"/>
+            <text x="1140" y="340" text-anchor="end" fill="#b45309" font-size="12" font-weight="800">Y15: 72.0%</text>
+
+            <!-- X Axis labels -->
+            <text x="680" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y0</text>
+            <text x="713" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y1</text>
+            <text x="813" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y4</text>
+            <text x="914" y="450" text-anchor="middle" fill="#005EB8" font-size="11" font-weight="700">Y7</text>
+            <text x="1030" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y11</text>
+            <text x="1146" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y15</text>
+
+            <!-- Bottom Note -->
+            <rect x="646" y="466" width="512" height="30" rx="6" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="902" y="485" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="600">所有 IRR 與 15 年自由現金流精算皆已扣除此衰減，絕不虛報長尾收益</text>
+          </svg>

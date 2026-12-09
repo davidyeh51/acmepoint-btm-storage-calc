@@ -1,0 +1,2018 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>進金生能源 6692 ｜ 用電大戶錶後儲能 (BTM) 麥肯錫標準業務簡報 (15分鐘版)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#005EB8', dark: '#0A2540', light: '#E6F0FA' },
+            brand: '#0A2540',
+            accent: '#d97706',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&display=swap');
+    :root {
+      --teal-primary: #005EB8;
+      --teal-dark: #0A2540;
+      --brand-cyan: #0A2540;
+      --slate-900: #051C2C;
+      --slate-600: #475569;
+      --canvas-bg: #F4F6F9;
+      --accent-amber: #d97706;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background: #051C2C;
+      color: #051C2C;
+      margin: 0;
+      overflow: hidden;
+      user-select: none;
+    }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+
+    /* 16:9 Stage Container */
+    #stage-wrapper {
+      width: 100vw;
+      height: calc(100vh - 56px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      transition: height 0.2s ease;
+    }
+    body.notes-open #stage-wrapper {
+      height: calc(100vh - 224px);
+    }
+    #slide-viewport {
+      width: 1280px;
+      height: 720px;
+      position: relative;
+      transform-origin: center center;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255,255,255,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #F4F6F9;
+    }
+
+    /* Slide Base */
+    .slide {
+      position: absolute;
+      inset: 0;
+      width: 1280px;
+      height: 720px;
+      display: none;
+      flex-direction: column;
+      background: #F4F6F9;
+      padding: 34px 48px 24px 48px;
+    }
+    .slide.active { display: flex; }
+    .slide.dark-cover {
+      background: linear-gradient(135deg, #051C2C 0%, #051C2C 68%, #09111f 100%);
+      color: #ffffff;
+      padding: 48px 56px;
+    }
+
+    /* McKinsey Top Header */
+    .mk-header {
+      border-bottom: 1.5px solid #cbd5e1;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      flex-shrink: 0;
+    }
+    .mk-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .mk-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #005EB8;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .mk-archetype {
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+      background: #D8E0E9;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .mk-action-title {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.32;
+      color: #051C2C;
+      letter-spacing: -0.01em;
+    }
+
+    /* Slide Body */
+    .mk-body {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* McKinsey Footer */
+    .mk-footer {
+      border-top: 1px solid #D8E0E9;
+      padding-top: 9px;
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
+    /* Card Style matching index.html */
+    .acme-card {
+      background: #ffffff;
+      border: 1px solid #D8E0E9;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    /* SVG Container */
+    .slide-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Speaker Notes Drawer */
+    #notes-drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 56px;
+      height: 168px;
+      background: #1e293b;
+      color: #D8E0E9;
+      border-top: 2px solid #005EB8;
+      padding: 12px 28px;
+      display: none;
+      z-index: 40;
+      overflow-y: auto;
+    }
+    body.notes-open #notes-drawer { display: block; }
+
+    /* Grid Overview Modal */
+    #grid-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 60;
+      display: none;
+      padding: 32px;
+      overflow-y: auto;
+    }
+    #grid-modal.open { display: block; }
+
+    /* Bottom Control Bar */
+    #control-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 56px;
+      background: #0b1324;
+      border-top: 1px solid #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 50;
+      color: #cbd5e1;
+    }
+    .progress-bar-track {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 56px;
+      height: 3px;
+      background: #1e293b;
+      z-index: 51;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00A3E0, #005EB8);
+      transition: width 0.25s ease;
+    }
+
+    /* Print / PDF Export */
+    @media print {
+      @page { size: 1280px 720px landscape; margin: 0; }
+      body { background: #ffffff !important; overflow: visible !important; }
+      #control-bar, #notes-drawer, #grid-modal, .progress-bar-track { display: none !important; }
+      #stage-wrapper { height: auto !important; padding: 0 !important; display: block !important; }
+      #slide-viewport {
+        width: 1280px !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        display: flex !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== MAIN 16:9 STAGE ==================== -->
+  <div id="stage-wrapper">
+    <div id="slide-viewport">
+
+      <!-- ============================================================
+           SLIDE 01: COVER (0:30)
+           ============================================================ -->
+      <section class="slide dark-cover active" data-title="封面｜用電大戶錶後儲能投資決策簡報" data-time="0:30" data-notes-conclusion="各位長官大家好，今天進金生能源服務 (6692) 帶來 15 分鐘的用電大戶錶後儲能投資決策簡報。" data-notes-detail="這份簡報不同於傳統設備報價單，我們直接從安永金融視角、經濟部最新 500 萬/MWh 補助政策，以及我們精算的 15 年專案融資模型，幫貴司量化儲能如何從『電費成本』轉變為『高報酬能源資產』。" data-notes-next="我們先用一分鐘直接看完整份報告的核心結論（Executive Summary）。">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3.5">
+            <div class="w-12 h-12 bg-gradient-to-br from-[#005EB8] to-[#00A3E0] rounded-xl flex items-center justify-center text-white font-black text-2xl shadow-lg border border-teal-300/30">A</div>
+            <div>
+              <div class="font-bold text-white text-lg tracking-wider leading-tight">ACMEPOINT</div>
+              <div class="text-xs text-[#00A3E0] font-medium tracking-[0.18em]">進金生能源服務 6692</div>
+            </div>
+          </div>
+          <div class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#00A3E0]/20 text-sky-200 border border-[#00A3E0]/40 tracking-wide">
+            公司標準業務簡報 ｜ 麥肯錫金字塔架構 ｜ 15 分鐘精要版
+          </div>
+        </div>
+
+        <div class="flex-1 grid grid-cols-12 gap-8 items-center my-4">
+          <div class="col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-bold tracking-wider">
+              BEHIND-THE-METER (BTM) ENERGY STORAGE PROPOSAL
+            </div>
+            <h1 class="text-[42px] font-black leading-[1.2] tracking-tight text-white">
+              用電大戶錶後儲能<br>
+              <span class="text-[#00A3E0]">多重價值堆疊與投報決策</span>
+            </h1>
+            <p class="text-lg text-slate-300 leading-relaxed max-w-xl">
+              從被動電費成本，質變為 <strong class="text-white">IRR 44.8%～80%+</strong> 的可融資企業能源資產——結合台電時間電價套利、聚合商即時備轉與經濟部每 MWh 500 萬補助。
+            </p>
+            <div class="grid grid-cols-3 gap-4 pt-2 max-w-xl">
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                <div class="text-[11px] text-[#00A3E0] font-semibold">基準最優 IRR (2台)</div>
+                <div class="text-2xl font-black text-white tabular-nums mt-0.5">44.81%</div>
+                <div class="text-[11px] text-slate-400">靜態回收期約 2.3 年</div>
+              </div>
+              <div class="bg-amber-500/10 border border-amber-400/30 rounded-xl p-3.5">
+                <div class="text-[11px] text-amber-300 font-semibold">疊加政府補助 IRR</div>
+                <div class="text-2xl font-black text-amber-300 tabular-nums mt-0.5">80%+</div>
+                <div class="text-[11px] text-amber-200/70">近零首付・1.2 年內回本</div>
+              </div>
+              <div class="bg-white/5 border border-white/10 rounded-xl p-3.5">
+                <div class="text-[11px] text-[#00A3E0] font-semibold">經濟部國產補助</div>
+                <div class="text-2xl font-black text-white tabular-nums mt-0.5">500萬</div>
+                <div class="text-[11px] text-slate-400">每 MWh 新台幣補助</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cover Hero SVG -->
+          <div class="col-span-5 h-full flex items-center justify-center">
+            <svg class="slide-svg" viewBox="0 0 460 440" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="c-teal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#00A3E0"/>
+                  <stop offset="100%" stop-color="#005EB8"/>
+                </linearGradient>
+                <linearGradient id="c-amber" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="6" result="blur"/>
+                  <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+                </filter>
+              </defs>
+              <!-- Concentric Orbit Rings -->
+              <circle cx="230" cy="220" r="185" fill="none" stroke="#1e293b" stroke-width="1.5" stroke-dasharray="6 6"/>
+              <circle cx="230" cy="220" r="135" fill="none" stroke="#005EB8" stroke-width="1.2" opacity="0.45"/>
+              <circle cx="230" cy="220" r="88" fill="#005EB8" opacity="0.12"/>
+
+              <!-- Center BESS Core Node -->
+              <rect x="160" y="160" width="140" height="120" rx="16" fill="#051C2C" stroke="url(#c-teal)" stroke-width="2.5"/>
+              <rect x="176" y="176" width="108" height="14" rx="4" fill="#00A3E0" opacity="0.25"/>
+              <rect x="176" y="176" width="84" height="14" rx="4" fill="#00A3E0"/>
+              <text x="230" y="216" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="800">BTM 錶後儲能</text>
+              <text x="230" y="236" text-anchor="middle" fill="#7DD3FC" font-size="12" font-weight="600">250kW / 522kWh</text>
+              <text x="230" y="256" text-anchor="middle" fill="#94a3b8" font-size="10">ACMEPOINT EMS 智慧調度</text>
+
+              <!-- 5 Orbiting Value Nodes -->
+              <!-- Top: TOU Arbitrage -->
+              <line x1="230" y1="160" x2="230" y2="80" stroke="#00A3E0" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="148" y="26" width="164" height="52" rx="10" fill="#051C2C" stroke="#00A3E0" stroke-width="1.5"/>
+              <text x="230" y="48" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">① 時間電價套利</text>
+              <text x="230" y="66" text-anchor="middle" fill="#BAE6FD" font-size="11">年創 114–125 萬</text>
+
+              <!-- Right Top: Aggregator Spinning Reserve -->
+              <line x1="300" y1="190" x2="365" y2="145" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="310" y="102" width="142" height="52" rx="10" fill="#451a03" stroke="url(#c-amber)" stroke-width="1.5"/>
+              <text x="381" y="124" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">② 聚合即時備轉</text>
+              <text x="381" y="142" text-anchor="middle" fill="#fbbf24" font-size="11">年創 37–42 萬</text>
+
+              <!-- Right Bottom: DR 2h -->
+              <line x1="300" y1="255" x2="360" y2="305" stroke="#00A3E0" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="305" y="298" width="145" height="52" rx="10" fill="#1e293b" stroke="#00A3E0" stroke-width="1.2"/>
+              <text x="377" y="320" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">③ 日選 2h 需量反應</text>
+              <text x="377" y="338" text-anchor="middle" fill="#7DD3FC" font-size="11">年創 12–13 萬</text>
+
+              <!-- Left Bottom: Peak Shaving -->
+              <line x1="160" y1="255" x2="100" y2="305" stroke="#00A3E0" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="10" y="298" width="148" height="52" rx="10" fill="#1e293b" stroke="#00A3E0" stroke-width="1.2"/>
+              <text x="84" y="320" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">④ 契約容量削峰</text>
+              <text x="84" y="338" text-anchor="middle" fill="#7DD3FC" font-size="11">杜絕 2~3 倍超約罰款</text>
+
+              <!-- Left Top: Policy & Obligation -->
+              <line x1="160" y1="190" x2="95" y2="145" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+              <rect x="8" y="102" width="146" height="52" rx="10" fill="#451a03" stroke="url(#c-amber)" stroke-width="1.5"/>
+              <text x="81" y="124" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">⑤ 大戶義務＋補助</text>
+              <text x="81" y="142" text-anchor="middle" fill="#fbbf24" font-size="11">每 MWh 補 500 萬</text>
+
+              <!-- Bottom Tag -->
+              <rect x="125" y="382" width="210" height="32" rx="16" fill="#005EB8" opacity="0.9"/>
+              <text x="230" y="402" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">15 年專案融資・可融資能源資產</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-white/15 pt-4 text-xs text-slate-400">
+          <div>簡報單位：進金生能源服務股份有限公司 (股票代號：6692) ｜ 場域經濟與儲能事業部</div>
+          <div>資料基準：2026 經濟部補助政策 ✕ 安永能源洞察 ✕ BTM 算力精算引擎</div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 02: EXECUTIVE SUMMARY (SCQA) (1:00)
+           ============================================================ -->
+      <section class="slide" data-title="執行摘要｜SCQA 頂層決策結論" data-time="1:00" data-notes-conclusion="這是整份簡報的麥肯錫 SCQA 執行摘要：面對 AI 用電質變與夜尖峰電價缺口，現在是導入表後儲能的最佳窗口期。" data-notes-detail="從左到右看：現況是 AI 推升用電密度、光電集中白天；衝突是供電壓力全面轉移至傍晚夜尖峰，傳統單一節費難以支撐融資；因此我們回答核心問題——透過五重價值堆疊加上經濟部 500 萬/MWh 補助，2 台機組即可達成 44.8% 至 80%+ IRR 與 1.2~2.3 年快速回本。" data-notes-next="接下來我們從最底層的宏觀趨勢說起：為什麼安永說『AI 五層蛋糕』的能源底層正在質變？">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">01 ｜ EXECUTIVE SUMMARY 執行摘要</span>
+            <span class="mk-archetype">麥肯錫金字塔・SCQA 頂層結論</span>
+          </div>
+          <h2 class="mk-action-title">面對 AI 用電質變與夜尖峰電價缺口，企業應立即導入「五重價值堆疊＋政府補助」，打造回收期 1.2–2.3 年的高報酬能源資產</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Row: S -> C -> Q -->
+            <!-- S: Situation -->
+            <rect x="0" y="10" width="368" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="0" y="10" width="368" height="38" rx="12" fill="#f1f5f9"/>
+            <rect x="0" y="36" width="368" height="12" fill="#f1f5f9"/>
+            <circle cx="24" cy="29" r="11" fill="#475569"/>
+            <text x="24" y="33" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">S</text>
+            <text x="44" y="34" fill="#051C2C" font-size="14" font-weight="800">背景現況 (Situation)</text>
+            <text x="20" y="76" fill="#1e293b" font-size="13" font-weight="700">• 能源躍居「AI 五層蛋糕」最底層瓶頸</text>
+            <text x="20" y="100" fill="#475569" font-size="12">  高階製造、半導體與資料中心用電密度激增</text>
+            <text x="20" y="132" fill="#1e293b" font-size="13" font-weight="700">• 用電大戶條款與淨零轉型雙重法規到位</text>
+            <text x="20" y="156" fill="#475569" font-size="12">  契約容量 800kW 以上面臨義務建置與減碳壓力</text>
+            <text x="20" y="184" fill="#64748b" font-size="11">來源：安永台灣 (2026)、經濟部能源署</text>
+
+            <!-- Arrow S -> C -->
+            <path d="M376 105 L402 105 M394 97 L403 105 L394 113" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- C: Complication -->
+            <rect x="408" y="10" width="368" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="408" y="10" width="368" height="38" rx="12" fill="#fef3c7"/>
+            <rect x="408" y="36" width="368" height="12" fill="#fef3c7"/>
+            <circle cx="432" cy="29" r="11" fill="#d97706"/>
+            <text x="432" y="33" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+            <text x="452" y="34" fill="#92400e" font-size="14" font-weight="800">核心衝突 (Complication)</text>
+            <text x="428" y="76" fill="#1e293b" font-size="13" font-weight="700">• 光電集中白天，供電壓力移往傍晚夜尖峰</text>
+            <text x="428" y="100" fill="#475569" font-size="12">  夜尖峰電價飆至 NT$ 6.5–9.0/度，超約罰款 2–3 倍</text>
+            <text x="428" y="132" fill="#1e293b" font-size="13" font-weight="700">• 傳統單一「節費」思維無法突破 CAPEX 門檻</text>
+            <text x="428" y="156" fill="#475569" font-size="12">  純套利 IRR 僅 ~20%，缺乏系統化融資驗證機制</text>
+            <text x="428" y="184" fill="#92400e" font-size="11" font-weight="600">痛點：若無多重收益與政策補助，企業觀望難下手</text>
+
+            <!-- Arrow C -> Q -->
+            <path d="M784 105 L810 105 M802 97 L811 105 L802 113" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Q: Question -->
+            <rect x="816" y="10" width="368" height="190" rx="12" fill="#ffffff" stroke="#005EB8" stroke-width="1.5"/>
+            <rect x="816" y="10" width="368" height="38" rx="12" fill="#E6F0FA"/>
+            <rect x="816" y="36" width="368" height="12" fill="#E6F0FA"/>
+            <circle cx="840" cy="29" r="11" fill="#005EB8"/>
+            <text x="840" y="33" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">Q</text>
+            <text x="860" y="34" fill="#0A2540" font-size="14" font-weight="800">關鍵提問 (Key Question)</text>
+            <text x="836" y="84" fill="#051C2C" font-size="15" font-weight="800">用電大戶如何用最低自籌資金，</text>
+            <text x="836" y="110" fill="#005EB8" font-size="15" font-weight="800">將表後儲能轉化為「低風險、</text>
+            <text x="836" y="136" fill="#005EB8" font-size="15" font-weight="800">可融資、兩年回本」的獲利資產？</text>
+            <text x="836" y="176" fill="#475569" font-size="12">→ 需同時解決：收益模型 × 融資槓桿 × 安全驗證</text>
+
+            <!-- Downward Pyramid Connector -->
+            <path d="M592 206 L592 240 M582 230 L592 242 L602 230" fill="none" stroke="#005EB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- A: Answer Banner (Hero Teal Dark Gradient) -->
+            <defs>
+              <linearGradient id="ans-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#051C2C"/>
+                <stop offset="100%" stop-color="#051C2C"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="248" width="1184" height="260" rx="16" fill="url(#ans-grad)"/>
+            <circle cx="34" cy="284" r="14" fill="#00A3E0"/>
+            <text x="34" y="289" text-anchor="middle" fill="#051C2C" font-size="14" font-weight="900">A</text>
+            <text x="58" y="290" fill="#ffffff" font-size="17" font-weight="800">進金生能源 6692 策略解方 (Answer)：三引擎驅動表後儲能資產化</text>
+
+            <!-- 3 Pillars inside Answer -->
+            <!-- Pillar 1 -->
+            <rect x="24" y="312" width="366" height="176" rx="12" fill="rgba(255,255,255,0.07)" stroke="rgba(45,212,191,0.35)" stroke-width="1.2"/>
+            <text x="44" y="340" fill="#7DD3FC" font-size="12" font-weight="700">引擎 01 ｜ 收益最大化 (Value Stacking)</text>
+            <text x="44" y="378" fill="#ffffff" font-size="30" font-weight="900">44.81% <tspan font-size="14" font-weight="600" fill="#BAE6FD">基準 IRR</tspan></text>
+            <text x="44" y="408" fill="#D8E0E9" font-size="12.5">• 2 台標準櫃 (250kW/522kWh) 為黃金配置</text>
+            <text x="44" y="432" fill="#D8E0E9" font-size="12.5">• 電價套利＋日選 2h DR＋聚合即時備轉</text>
+            <text x="44" y="456" fill="#94a3b8" font-size="12">• 前 7 年年淨流入 90–103 萬，2.3 年靜態回本</text>
+
+            <!-- Pillar 2 (Amber Hero) -->
+            <rect x="409" y="312" width="366" height="176" rx="12" fill="rgba(217,119,6,0.14)" stroke="rgba(251,191,36,0.6)" stroke-width="1.5"/>
+            <text x="429" y="340" fill="#fcd34d" font-size="12" font-weight="700">引擎 02 ｜ 政策槓桿 (Zero-Down CAPEX)</text>
+            <text x="429" y="378" fill="#fbbf24" font-size="30" font-weight="900">80%+ <tspan font-size="14" font-weight="600" fill="#fde68a">補助後 IRR</tspan></text>
+            <text x="429" y="408" fill="#fffbeb" font-size="12.5">• 採用國產鋰系電芯：每 MWh 補助 500 萬元</text>
+            <text x="429" y="432" fill="#fffbeb" font-size="12.5">• 2 台機組獲補 261 萬，全額覆蓋 30% 自籌款</text>
+            <text x="429" y="456" fill="#fde68a" font-size="12">• 達成「近零首付」建置，回收期壓縮至 1.2 年內</text>
+
+            <!-- Pillar 3 -->
+            <rect x="794" y="312" width="366" height="176" rx="12" fill="rgba(255,255,255,0.07)" stroke="rgba(45,212,191,0.35)" stroke-width="1.2"/>
+            <text x="814" y="340" fill="#7DD3FC" font-size="12" font-weight="700">引擎 03 ｜ 驗證與算力 (Bankability)</text>
+            <text x="814" y="378" fill="#ffffff" font-size="30" font-weight="900">50%+ <tspan font-size="14" font-weight="600" fill="#BAE6FD">檢測費降幅</tspan></text>
+            <text x="814" y="408" fill="#D8E0E9" font-size="12.5">• 24 部國家標準＋360 度電在地燃燒檢測中心</text>
+            <text x="814" y="432" fill="#D8E0E9" font-size="12.5">• 專案融資 70%（年息 2%、7 年本利攤還）</text>
+            <text x="814" y="456" fill="#94a3b8" font-size="12">• 進金生專屬 AMI 算力平台即時產出 18 頁財模</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 安永台灣《AI 五層蛋糕的能源底層質變》(2026)、經濟部能源署/標檢局公告 (2026)、進金生 BTM 財務精算模型</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 02 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 03: AI 5-LAYER CAKE & SMART GRID (結合論法) (1:00)
+           ============================================================ -->
+      <section class="slide" data-title="宏觀趨勢｜AI 五層蛋糕與能源底層質變" data-time="1:00" data-notes-conclusion="安永台灣指出，AI 產業競賽的真正瓶頸已下沉至『五層蛋糕』最底層的能源供應，企業必須主動管理電力。" data-notes-detail="左圖是 AI 五層蛋糕，大家都在看晶片與模型，但沒有穩定的底層電力，算力根本無法擴張。右圖展示智慧電網三個層次：能源議題已從台電與政府主導的發電/電網端，延伸到企業『用電端』的表後儲能與微電網，轉變為可量化的新型基礎建設資產。" data-notes-next="那麼在台灣本地的電力結構下，企業面臨的最急迫痛點是什麼？我們看下一頁的 24 小時負載曲線。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">02 ｜ MACRO TREND 宏觀趨勢</span>
+            <span class="mk-archetype">版型 3：結合論法（雙架構演繹）</span>
+          </div>
+          <h2 class="mk-action-title">AI 競賽已從晶片與模型下沉至能源底層，企業用電正由「單向被動買電」質變為「主動調度與資產化管理」</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left Panel: AI 5-Layer Cake -->
+            <rect x="0" y="8" width="560" height="500" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="28" y="42" fill="#051C2C" font-size="16" font-weight="800">AI 產業「五層蛋糕」架構：能源為不可迴避之底層瓶頸</text>
+            <text x="28" y="64" fill="#64748b" font-size="12">高密度算力與冷卻需求，使電力管理從營運費用升級為資本競爭力</text>
+
+            <!-- Layer 5: Applications -->
+            <rect x="130" y="96" width="300" height="56" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="280" y="120" text-anchor="middle" fill="#475569" font-size="14" font-weight="700">L5 ｜ 應用層 (Applications)</text>
+            <text x="280" y="139" text-anchor="middle" fill="#64748b" font-size="11">企業 AI 代理、智慧製造、金融醫療服務</text>
+
+            <!-- Layer 4: Models -->
+            <rect x="105" y="164" width="350" height="56" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="280" y="188" text-anchor="middle" fill="#475569" font-size="14" font-weight="700">L4 ｜ 模型層 (AI Models)</text>
+            <text x="280" y="207" text-anchor="middle" fill="#64748b" font-size="11">大型語言模型、多模態基礎模型</text>
+
+            <!-- Layer 3: Infrastructure -->
+            <rect x="80" y="232" width="400" height="56" rx="10" fill="#D8E0E9" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="280" y="256" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">L3 ｜ 基礎設施層 (Cloud &amp; Data Centers)</text>
+            <text x="280" y="275" text-anchor="middle" fill="#475569" font-size="11">AI 伺服器叢集、高密度冷卻與不斷電系統</text>
+
+            <!-- Layer 2: Chips -->
+            <rect x="55" y="300" width="450" height="56" rx="10" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+            <text x="280" y="324" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">L2 ｜ 晶片層 (Semiconductors &amp; GPU)</text>
+            <text x="280" y="343" text-anchor="middle" fill="#334155" font-size="11">先進製程晶圓代工、封測與 AI 加速卡</text>
+
+            <!-- Layer 1: ENERGY (HERO HIGHLIGHT) -->
+            <rect x="28" y="370" width="504" height="114" rx="12" fill="#005EB8" stroke="#0A2540" stroke-width="2"/>
+            <rect x="44" y="384" width="96" height="22" rx="11" fill="#fbbf24"/>
+            <text x="92" y="399" text-anchor="middle" fill="#051C2C" font-size="11" font-weight="800">核心質變底層</text>
+            <text x="152" y="401" fill="#ffffff" font-size="17" font-weight="900">L1 ｜ 能源層 (Energy &amp; BTM Storage)</text>
+            <text x="44" y="432" fill="#E6F0FA" font-size="12.5" font-weight="600">• 電力供應穩定度直接決定算力擴張與資本市場評價</text>
+            <text x="44" y="454" fill="#E6F0FA" font-size="12.5" font-weight="600">• 企業由「被動承受電價」轉向「主動儲能調度與融資資產化」</text>
+
+            <!-- Center Connecting Arrow -->
+            <path d="M568 258 L614 258 M604 248 L615 258 L604 268" fill="none" stroke="#005EB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Right Panel: 3 Layers of Smart Grid Investment -->
+            <rect x="624" y="8" width="560" height="500" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="652" y="42" fill="#051C2C" font-size="16" font-weight="800">智慧電網三大投資層次：重心正式延伸至「用電端」</text>
+            <text x="652" y="64" fill="#64748b" font-size="12">從政府與台電主導，全面擴展至民間企業與金融機構共同參與</text>
+
+            <!-- Tier 1: Generation -->
+            <rect x="652" y="96" width="504" height="100" rx="10" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <rect x="652" y="96" width="8" height="100" rx="4" fill="#94a3b8"/>
+            <text x="676" y="124" fill="#475569" font-size="14" font-weight="800">第一層：發電端（傳統供給主導）</text>
+            <text x="676" y="148" fill="#64748b" font-size="12.5">• 低碳發電、太陽光電、離岸風電與燃氣機組</text>
+            <text x="676" y="172" fill="#64748b" font-size="12.5">• 限制：再生能源間歇性高，無法單獨解決區域尖峰瓶頸</text>
+
+            <!-- Tier 2: Grid -->
+            <rect x="652" y="214" width="504" height="100" rx="10" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <rect x="652" y="214" width="8" height="100" rx="4" fill="#64748b"/>
+            <text x="676" y="242" fill="#334155" font-size="14" font-weight="800">第二層：電網端（表前集中式儲能）</text>
+            <text x="676" y="266" fill="#475569" font-size="12.5">• 大型表前儲能提供頻率調整 (dReg)、電能移轉 (E-dReg)</text>
+            <text x="676" y="290" fill="#475569" font-size="12.5">• 限制：併網點飽和、土地取得不易，距終端企業負載遙遠</text>
+
+            <!-- Tier 3: Behind the Meter (HERO HIGHLIGHT) -->
+            <rect x="652" y="332" width="504" height="152" rx="12" fill="#E6F0FA" stroke="#005EB8" stroke-width="2"/>
+            <rect x="652" y="332" width="10" height="152" rx="4" fill="#005EB8"/>
+            <rect x="1032" y="346" width="108" height="24" rx="12" fill="#005EB8"/>
+            <text x="1086" y="362" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">企業決策主戰場</text>
+            <text x="678" y="364" fill="#005EB8" font-size="16" font-weight="900">第三層：用電端（表後儲能 BTM ✕ EMS ✕ 微電網）</text>
+            <text x="678" y="394" fill="#051C2C" font-size="13" font-weight="700">✓ 貼近實際負載：時間電價管理、削峰填谷、最高需量控制</text>
+            <text x="678" y="420" fill="#051C2C" font-size="13" font-weight="700">✓ 參與電力市場：需量反應 (DR) 與聚合商即時備轉輔助服務</text>
+            <text x="678" y="446" fill="#051C2C" font-size="13" font-weight="700">✓ 營運韌性＋融資化：停電備援關鍵設備，轉型可融資基礎資產</text>
+            <text x="678" y="470" fill="#005EB8" font-size="11.5" font-weight="600">→ 進金生能源 6692 聚焦深耕賽道：用電大戶全生命週期 BTM 規劃</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 安永台灣財務管理諮詢服務執行副總經理 馮熾煒〈AI 五層蛋糕的能源底層迎來「質變」〉(2026-03-10)</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 03 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 04: STRUCTURAL PAIN POINT - DUCK CURVE & TOU (一對一論法) (1:00)
+           ============================================================ -->
+      <section class="slide" data-title="結構痛點｜24H 供需時段錯位與夜尖峰套利缺口" data-time="1:00" data-notes-conclusion="台灣電力系統的真正挑戰不是總發電量不足，而是『白天光電充裕、傍晚夜尖峰吃緊』的結構性時段錯位。" data-notes-detail="看這張 24 小時負載與時間電價對照圖：深夜離峰 00:00 到 07:00 每度電只要 1.8 到 2.2 元；但下午 4 點太陽下山後到晚上 10 點，台電夜尖峰電價拉高到 6.5 到 9.0 元。單純價差就高達每度 4.5 到 7.0 元，這就是表後儲能最穩定的時間套利基礎。" data-notes-next="但光靠時間電價套利還不夠精彩，我們怎麼把這套設備變成五重收入來源？請看下一頁。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">03 ｜ MARKET PAIN POINT 結構性痛點</span>
+            <span class="mk-archetype">版型 1：一對一論法（核心數據圖證）</span>
+          </div>
+          <h2 class="mk-action-title">太陽光電集中白天發電使供電壓力全面移往傍晚至夜間，創造每度高達 NT$ 4.5–7.0 元的黃金時間套利缺口</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Chart Card -->
+            <rect x="0" y="6" width="840" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="28" y="38" fill="#051C2C" font-size="15" font-weight="800">典型 1,000kW 用電大戶 24 小時負載曲線 ✕ 台電時間電價套利區間</text>
+            <text x="28" y="58" fill="#64748b" font-size="12">單位：需量 (kW) ｜ 離峰充電 (00:00–07:00) ➔ 夜尖峰全力放電削峰 (16:00–22:00)</text>
+
+            <!-- Off-peak Charging Zone Shaded (00:00 - 07:00) -->
+            <rect x="70" y="80" width="215" height="350" fill="#E6F0FA" opacity="0.45"/>
+            <rect x="70" y="80" width="215" height="28" fill="#005EB8" opacity="0.9"/>
+            <text x="177" y="99" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">離峰充電區 (NT$ 1.8–2.2/度)</text>
+
+            <!-- Evening Peak Discharging Zone Shaded (16:00 - 22:00) -->
+            <rect x="560" y="80" width="185" height="350" fill="#fef3c7" opacity="0.65"/>
+            <rect x="560" y="80" width="185" height="28" fill="#d97706"/>
+            <text x="652" y="99" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">夜尖峰放電區 (NT$ 6.5–9.0)</text>
+
+            <!-- Grid Horizontal Lines -->
+            <line x1="70" y1="130" x2="805" y2="130" stroke="#D8E0E9" stroke-width="1"/>
+            <line x1="70" y1="205" x2="805" y2="205" stroke="#D8E0E9" stroke-width="1"/>
+            <line x1="70" y1="280" x2="805" y2="280" stroke="#D8E0E9" stroke-width="1"/>
+            <line x1="70" y1="355" x2="805" y2="355" stroke="#D8E0E9" stroke-width="1"/>
+            <line x1="70" y1="430" x2="805" y2="430" stroke="#94a3b8" stroke-width="1.5"/>
+
+            <!-- Y Axis Labels -->
+            <text x="60" y="134" text-anchor="end" fill="#64748b" font-size="11">1000 kW</text>
+            <text x="60" y="209" text-anchor="end" fill="#64748b" font-size="11">750 kW</text>
+            <text x="60" y="284" text-anchor="end" fill="#64748b" font-size="11">500 kW</text>
+            <text x="60" y="359" text-anchor="end" fill="#64748b" font-size="11">250 kW</text>
+            <text x="60" y="434" text-anchor="end" fill="#64748b" font-size="11">0 kW</text>
+
+            <!-- Contract Capacity Old (1000kW) Dashed Line -->
+            <line x1="70" y1="130" x2="805" y2="130" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 4"/>
+            <text x="798" y="123" text-anchor="end" fill="#64748b" font-size="11" font-weight="600">原經常契約 1,000 kW</text>
+
+            <!-- Contract Capacity New (900kW) Highlight Line -->
+            <line x1="70" y1="160" x2="805" y2="160" stroke="#005EB8" stroke-width="2" stroke-dasharray="6 3"/>
+            <text x="798" y="153" text-anchor="end" fill="#005EB8" font-size="11" font-weight="800">削峰後新契約 900 kW (-100kW)</text>
+
+            <!-- Original Load Curve (Grey Muted) -->
+            <path d="M70 358 L130 355 L190 350 L255 340 L315 240 L375 180 L435 170 L495 162 L560 142 L620 133 L680 140 L745 215 L805 345"
+                  fill="none" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 3"/>
+
+            <!-- Shaved Area Highlight (Peak Shaving) -->
+            <path d="M560 160 L560 142 L620 133 L680 140 L710 160 Z" fill="#d97706" opacity="0.35"/>
+
+            <!-- Post-BESS Net Load Curve (Teal Hero) -->
+            <path d="M70 300 L130 295 L190 295 L255 340 L315 240 L375 180 L435 170 L495 162 L560 175 L620 182 L680 178 L745 215 L805 345"
+                  fill="none" stroke="#005EB8" stroke-width="3.5" stroke-linejoin="round"/>
+
+            <!-- Charge Area Highlight -->
+            <path d="M70 358 L130 355 L190 350 L255 340 L190 295 L130 295 L70 300 Z" fill="#00A3E0" opacity="0.3"/>
+            <text x="155" y="330" text-anchor="middle" fill="#0A2540" font-size="11" font-weight="800">+ 儲能充電補谷</text>
+
+            <!-- Discharge Callout -->
+            <text x="632" y="218" text-anchor="middle" fill="#b45309" font-size="12" font-weight="800">▼ 儲能放電削峰 (-250kW)</text>
+
+            <!-- X Axis Labels -->
+            <text x="70" y="452" text-anchor="middle" fill="#475569" font-size="11">00:00</text>
+            <text x="192" y="452" text-anchor="middle" fill="#475569" font-size="11">04:00</text>
+            <text x="315" y="452" text-anchor="middle" fill="#475569" font-size="11">08:00</text>
+            <text x="437" y="452" text-anchor="middle" fill="#475569" font-size="11">12:00</text>
+            <text x="560" y="452" text-anchor="middle" fill="#d97706" font-size="11" font-weight="800">16:00</text>
+            <text x="682" y="452" text-anchor="middle" fill="#d97706" font-size="11" font-weight="800">20:00</text>
+            <text x="805" y="452" text-anchor="middle" fill="#475569" font-size="11">24:00</text>
+
+            <!-- Legend -->
+            <line x1="70" y1="482" x2="100" y2="482" stroke="#94a3b8" stroke-width="3" stroke-dasharray="5 3"/>
+            <text x="108" y="486" fill="#64748b" font-size="12">原始工廠需量曲線 (Peak 990.8 kW)</text>
+            <line x1="350" y1="482" x2="380" y2="482" stroke="#005EB8" stroke-width="3.5"/>
+            <text x="388" y="486" fill="#005EB8" font-size="12" font-weight="700">導入 BTM 儲能後淨需量曲線</text>
+
+            <!-- Right Side Key Insights Stack -->
+            <rect x="864" y="6" width="320" height="156" rx="14" fill="#005EB8"/>
+            <text x="888" y="38" fill="#E6F0FA" font-size="12" font-weight="700">核心價差紅利 (TOU Spread)</text>
+            <text x="888" y="84" fill="#ffffff" font-size="36" font-weight="900">4.5–7.0<tspan font-size="15" font-weight="600"> 元/度</tspan></text>
+            <text x="888" y="114" fill="#D8E0E9" font-size="12.5">夜尖峰 (6.5–9.0元) vs. 離峰 (1.8–2.2元)</text>
+            <text x="888" y="138" fill="#BAE6FD" font-size="12">2 台機組年化純套利 114–125 萬元</text>
+
+            <rect x="864" y="180" width="320" height="156" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="888" y="212" fill="#d97706" font-size="12" font-weight="800">隱藏風險：超約罰款倍數懲罰</text>
+            <text x="888" y="256" fill="#051C2C" font-size="32" font-weight="900">2× ～ 3×<tspan font-size="14" font-weight="600" fill="#64748b"> 罰款倍率</tspan></text>
+            <text x="888" y="286" fill="#475569" font-size="12.5">超約 10% 內按基本電費 2 倍計收</text>
+            <text x="888" y="310" fill="#475569" font-size="12.5">超過 10% 按 3 倍計收；削峰立省基本費</text>
+
+            <rect x="864" y="354" width="320" height="156" rx="14" fill="#F4F6F9" stroke="#005EB8" stroke-width="1.5"/>
+            <text x="888" y="386" fill="#005EB8" font-size="12" font-weight="800">安永洞察：價值本質轉移</text>
+            <text x="888" y="418" fill="#051C2C" font-size="14" font-weight="800">非「缺電總量」，而是「時段調度」</text>
+            <text x="888" y="446" fill="#475569" font-size="12.5">儲能核心價值已從單純備用電力，</text>
+            <text x="888" y="468" fill="#475569" font-size="12.5">升級為每日可預測、可量化的高頻</text>
+            <text x="888" y="490" fill="#005EB8" font-size="12.5" font-weight="700">「時間套利與需量調度引擎」。</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 台電高壓/特高壓時間電價結構、進金生典型 1,000kW 大戶 AMI 需量實測曲線、安永台灣 (2026)</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 04 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 05: 5-LAYER VALUE STACKING (並列/堆疊論法) (1:15)
+           ============================================================ -->
+      <section class="slide" data-title="核心解方｜表後儲能五重價值堆疊引擎" data-time="1:15" data-notes-conclusion="我們不把儲能當成單一節費設備，而是透過『五重多元價值堆疊』讓 2 台儲能櫃每年創造超過 200 萬元總收益。" data-notes-detail="第一層是時間電價套利 114~125 萬，這是底盤；第二層疊加台電日選 2 小時需量反應，年增 12~13 萬；第三層是關鍵亮點——透過聚合商參與即時備轉，年增高達 37~42 萬，幾乎是單一用戶的兩倍；第四層削峰調降契約容量省基本電費並防罰款；第五層還能抵減用電大戶 10% 義務。" data-notes-next="要穩定執行這五重收益，硬體規格與 15 年衰減控管至關重要，我們看標準儲能櫃設計。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">04 ｜ VALUE STACKING 核心收益架構</span>
+            <span class="mk-archetype">版型 2：並列堆疊論法（收益瀑布拆解）</span>
+          </div>
+          <h2 class="mk-action-title">突破傳統單一節費思維，透過「五重多元價值堆疊」將 2 台儲能櫃轉化為年創逾 NT$ 200 萬元現金流的收益引擎</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left: Waterfall Stacking Chart (2 Units = 250kW / 522kWh) -->
+            <rect x="0" y="6" width="660" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="28" y="38" fill="#051C2C" font-size="15" font-weight="800">2 台標準儲能櫃 (250kW / 522kWh) 年度多元收益堆疊瀑布圖</text>
+            <text x="28" y="58" fill="#64748b" font-size="12">單位：新台幣萬元 / 年（基準情境：經常契約 1,000kW ➔ 900kW）</text>
+
+            <!-- Y axis baseline -->
+            <line x1="64" y1="436" x2="630" y2="436" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="64" y1="356" x2="630" y2="356" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="64" y1="276" x2="630" y2="276" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="64" y1="196" x2="630" y2="196" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="64" y1="116" x2="630" y2="116" stroke="#f1f5f9" stroke-width="1"/>
+
+            <text x="54" y="440" text-anchor="end" fill="#64748b" font-size="11">0</text>
+            <text x="54" y="360" text-anchor="end" fill="#64748b" font-size="11">50萬</text>
+            <text x="54" y="280" text-anchor="end" fill="#64748b" font-size="11">100萬</text>
+            <text x="54" y="200" text-anchor="end" fill="#64748b" font-size="11">150萬</text>
+            <text x="54" y="120" text-anchor="end" fill="#64748b" font-size="11">200萬</text>
+
+            <!-- Bar 1: TOU Arbitrage (120w -> height 192px, y=244) -->
+            <rect x="86" y="244" width="84" height="192" rx="6" fill="#005EB8"/>
+            <text x="128" y="234" text-anchor="middle" fill="#005EB8" font-size="13" font-weight="800">114–125萬</text>
+            <text x="128" y="458" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="700">① 電價套利</text>
+            <text x="128" y="474" text-anchor="middle" fill="#64748b" font-size="10">底盤收益</text>
+
+            <!-- Connector 1->2 -->
+            <line x1="170" y1="244" x2="198" y2="244" stroke="#94a3b8" stroke-dasharray="3 2"/>
+
+            <!-- Bar 2: DR 2h (+12.5w -> 20px, y=224) -->
+            <rect x="198" y="220" width="84" height="24" rx="4" fill="#00A3E0"/>
+            <text x="240" y="210" text-anchor="middle" fill="#005EB8" font-size="12.5" font-weight="800">+12–13萬</text>
+            <text x="240" y="458" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="700">② 日選2h DR</text>
+            <text x="240" y="474" text-anchor="middle" fill="#64748b" font-size="10">抑低回饋</text>
+
+            <!-- Connector 2->3 -->
+            <line x1="282" y1="220" x2="310" y2="220" stroke="#94a3b8" stroke-dasharray="3 2"/>
+
+            <!-- Bar 3: Aggregator Spinning Reserve (+40w -> 64px, y=156) AMBER HERO -->
+            <rect x="310" y="156" width="84" height="64" rx="4" fill="#d97706"/>
+            <text x="352" y="146" text-anchor="middle" fill="#b45309" font-size="13" font-weight="900">+37–42萬</text>
+            <text x="352" y="458" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="800">③ 聚合備轉</text>
+            <text x="352" y="474" text-anchor="middle" fill="#d97706" font-size="10" font-weight="700">關鍵超額增益</text>
+
+            <!-- Connector 3->4 -->
+            <line x1="394" y1="156" x2="422" y2="156" stroke="#94a3b8" stroke-dasharray="3 2"/>
+
+            <!-- Bar 4: Peak Shaving (+28w -> 45px, y=111) -->
+            <rect x="422" y="111" width="84" height="45" rx="4" fill="#0A2540"/>
+            <text x="464" y="101" text-anchor="middle" fill="#0A2540" font-size="12.5" font-weight="800">+28萬+</text>
+            <text x="464" y="458" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="700">④ 契約削峰</text>
+            <text x="464" y="474" text-anchor="middle" fill="#64748b" font-size="10">基本費＋防罰</text>
+
+            <!-- Connector 4->Total -->
+            <line x1="506" y1="111" x2="534" y2="111" stroke="#94a3b8" stroke-dasharray="3 2"/>
+
+            <!-- Bar 5: Total (~205w -> 325px, y=111) -->
+            <rect x="534" y="111" width="86" height="325" rx="6" fill="#051C2C"/>
+            <text x="577" y="100" text-anchor="middle" fill="#051C2C" font-size="14" font-weight="900">202–215萬</text>
+            <text x="577" y="268" text-anchor="middle" fill="#7DD3FC" font-size="14" font-weight="800">總年收益</text>
+            <text x="577" y="288" text-anchor="middle" fill="#ffffff" font-size="12">破 200 萬/年</text>
+            <text x="577" y="458" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="800">年度合計</text>
+            <text x="577" y="474" text-anchor="middle" fill="#005EB8" font-size="10" font-weight="700">＋⑤ 義務抵減</text>
+
+            <!-- Right Side: 5 Value Stacking Cards -->
+            <!-- Card 1 -->
+            <rect x="684" y="6" width="500" height="88" rx="10" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="684" y="6" width="8" height="88" rx="4" fill="#005EB8"/>
+            <text x="708" y="34" fill="#051C2C" font-size="14" font-weight="800">1. 時間電價差套利 (TOU Arbitrage)</text>
+            <text x="708" y="56" fill="#475569" font-size="12">深夜離峰充電、16:00–22:00 放電，90% RTE 下每日穩定收割價差。</text>
+            <text x="708" y="76" fill="#005EB8" font-size="11.5" font-weight="700">公式：S = E_discharge × P_peak − (E_discharge / 0.9) × P_off-peak</text>
+
+            <!-- Card 2 -->
+            <rect x="684" y="108" width="500" height="88" rx="10" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="684" y="108" width="8" height="88" rx="4" fill="#00A3E0"/>
+            <text x="708" y="136" fill="#051C2C" font-size="14" font-weight="800">2. 日選 2 小時需量反應 (DR 2h)</text>
+            <text x="708" y="158" fill="#475569" font-size="12">夏月 18:00–20:00 儲能放電頂替台電受電，不影響工廠產線正常運作。</text>
+            <text x="708" y="178" fill="#005EB8" font-size="11.5" font-weight="700">雙重回饋：基本電費扣減 ＋ 流動電費抑低補貼 (NT$ 10–12/度)</text>
+
+            <!-- Card 3 (AMBER HIGHLIGHT) -->
+            <rect x="684" y="210" width="500" height="96" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <rect x="684" y="210" width="8" height="96" rx="4" fill="#d97706"/>
+            <text x="708" y="238" fill="#92400e" font-size="14" font-weight="900">3. 電力交易平台即時備轉（聚合商模式為關鍵！）</text>
+            <text x="708" y="260" fill="#78350f" font-size="12">待機餘量掛單台電 ETP，提供 1–10 秒快速頻率響應賺取容量＋效能費。</text>
+            <text x="708" y="284" fill="#b45309" font-size="12" font-weight="800">★ 單一用戶僅 18–19 萬/年 vs. 聚合商模式躍升至 37–42 萬/年 (2× 爆發)</text>
+
+            <!-- Card 4 -->
+            <rect x="684" y="320" width="500" height="88" rx="10" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="684" y="320" width="8" height="88" rx="4" fill="#0A2540"/>
+            <text x="708" y="348" fill="#051C2C" font-size="14" font-weight="800">4. 契約容量優化削峰 (Peak Shaving)</text>
+            <text x="708" y="370" fill="#475569" font-size="12">EMS 即時偵測總表瞬間尖峰並放電削平，安全調降經常契約 (1000➔900kW)。</text>
+            <text x="708" y="390" fill="#0A2540" font-size="11.5" font-weight="700">每 kW 月省 NT$ 236.2 基本費，徹底杜絕 2–3 倍超約罰款</text>
+
+            <!-- Card 5 -->
+            <rect x="684" y="422" width="500" height="88" rx="10" fill="#E6F0FA" stroke="#005EB8" stroke-width="1.2"/>
+            <rect x="684" y="422" width="8" height="88" rx="4" fill="#005EB8"/>
+            <text x="708" y="450" fill="#005EB8" font-size="14" font-weight="800">5. 用電大戶條款義務抵減（400 小時義務時數型）</text>
+            <text x="708" y="472" fill="#334155" font-size="12">直接以表後儲能履行 10% 再生能源義務裝置容量，免去屋頂/找地蓋光電</text>
+            <text x="708" y="492" fill="#334155" font-size="12">或繳納代金之龐大沉沒成本，法遵與獲利一次到位。</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 進金生 BTM 算力引擎逆向報告 (POXA CALC Replica)、台電電力交易平台與需量反應費率表</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 05 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 06: STANDARDIZED HARDWARE & DEGRADATION (並列論法) (1:00)
+           ============================================================ -->
+      <section class="slide" data-title="系統規格｜模組化標準儲能櫃與 15 年衰減控管" data-time="1:00" data-notes-conclusion="硬體端我們採用工商業最主流的 125kW / 261kWh 模組化標準櫃，具備 90% 高轉換效率與高度擴充彈性。" data-notes-detail="左半部是標準櫃整倍數擴充方案：1 台適合小型工廠，2 台 522kWh 是 800~1500kW 用電大戶的黃金配置，3 台適合高耗能與大戶義務抵減。右半部顯示我們的財務模型非常保守務實——計入第 2 到 15 年每年 2% 線性衰減，第 15 年仍保有 72% 健康度。" data-notes-next="在這樣嚴謹的硬體與衰減假設下，6 大運營策略搭配 1~3 台機組的實際 IRR 表現如何？請看下一頁熱力圖。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">05 ｜ HARDWARE ARCHITECTURE 硬體標準化規格</span>
+            <span class="mk-archetype">版型 2：並列論法（模組配置 × 衰減曲線）</span>
+          </div>
+          <h2 class="mk-action-title">採用 125kW / 261kWh 模組化標準儲能櫃，以 90% 高轉換效率與 15 年線性衰減控管，實現彈性擴充與長效運轉</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Row: 4 Hardware KPI Cards -->
+            <rect x="0" y="6" width="282" height="106" rx="12" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="22" y="34" fill="#64748b" font-size="12" font-weight="700">單櫃額定功率 (PCS)</text>
+            <text x="22" y="76" fill="#005EB8" font-size="32" font-weight="900">125 <tspan font-size="16" font-weight="700">kW</tspan></text>
+            <text x="22" y="98" fill="#64748b" font-size="11">雙向變流器・毫秒級切換響應</text>
+
+            <rect x="300" y="6" width="282" height="106" rx="12" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="322" y="34" fill="#64748b" font-size="12" font-weight="700">單櫃額定電量 (LFP BESS)</text>
+            <text x="322" y="76" fill="#005EB8" font-size="32" font-weight="900">261 <tspan font-size="16" font-weight="700">kWh</tspan></text>
+            <text x="322" y="98" fill="#64748b" font-size="11">標準 2.088 小時放電・吻合 DR 2h</text>
+
+            <rect x="600" y="6" width="282" height="106" rx="12" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="622" y="34" fill="#64748b" font-size="12" font-weight="700">系統充放電轉換效率 (RTE)</text>
+            <text x="622" y="76" fill="#0A2540" font-size="32" font-weight="900">90.0<tspan font-size="18" font-weight="700">%</tspan></text>
+            <text x="622" y="98" fill="#64748b" font-size="11">含變壓器、PCS 與電池內部損耗</text>
+
+            <rect x="900" y="6" width="284" height="106" rx="12" fill="#E6F0FA" stroke="#005EB8" stroke-width="1.5"/>
+            <text x="922" y="34" fill="#005EB8" font-size="12" font-weight="700">基準造價 (CAPEX)</text>
+            <text x="922" y="76" fill="#051C2C" font-size="30" font-weight="900">5,000 <tspan font-size="14" font-weight="700">元/kWh</tspan></text>
+            <text x="922" y="98" fill="#005EB8" font-size="11" font-weight="600">含儲能櫃、PCS、EMS、土建消防</text>
+
+            <!-- Bottom Left: Modular Scaling (1 vs 2 vs 3 Units) -->
+            <rect x="0" y="130" width="600" height="380" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="26" y="164" fill="#051C2C" font-size="15" font-weight="800">積木式整倍數擴充配置（依契約容量與廠區空間彈性選配）</text>
+
+            <!-- 1 Unit -->
+            <rect x="24" y="188" width="172" height="296" rx="12" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="110" y="216" text-anchor="middle" fill="#475569" font-size="14" font-weight="800">1 台標準櫃</text>
+            <!-- 1 Cabinet Icon -->
+            <rect x="86" y="236" width="48" height="72" rx="6" fill="#94a3b8"/>
+            <rect x="94" y="248" width="32" height="8" rx="2" fill="#D8E0E9"/>
+            <rect x="94" y="262" width="32" height="8" rx="2" fill="#D8E0E9"/>
+            <rect x="94" y="276" width="32" height="8" rx="2" fill="#D8E0E9"/>
+            <text x="110" y="334" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">125 kW</text>
+            <text x="110" y="354" text-anchor="middle" fill="#64748b" font-size="13" font-weight="600">261 kWh</text>
+            <line x1="44" y1="372" x2="176" y2="372" stroke="#D8E0E9"/>
+            <text x="110" y="396" text-anchor="middle" fill="#475569" font-size="11.5">最優 IRR：46.22%</text>
+            <text x="110" y="418" text-anchor="middle" fill="#64748b" font-size="11">吃滿最肥沃尖峰價差</text>
+            <text x="110" y="446" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">適用：500–800kW</text>
+            <text x="110" y="464" text-anchor="middle" fill="#64748b" font-size="10.5">單班/機械加工廠</text>
+
+            <!-- 2 Units (HERO RECOMMENDED) -->
+            <rect x="214" y="182" width="176" height="306" rx="12" fill="#E6F0FA" stroke="#005EB8" stroke-width="2.2"/>
+            <rect x="250" y="170" width="104" height="22" rx="11" fill="#005EB8"/>
+            <text x="302" y="185" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">★ 黃金平衡推薦</text>
+            <text x="302" y="216" text-anchor="middle" fill="#005EB8" font-size="15" font-weight="900">2 台標準櫃</text>
+            <!-- 2 Cabinets Icon -->
+            <rect x="252" y="236" width="46" height="72" rx="6" fill="#005EB8"/>
+            <rect x="260" y="248" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="260" y="262" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="260" y="276" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="306" y="236" width="46" height="72" rx="6" fill="#005EB8"/>
+            <rect x="314" y="248" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="314" y="262" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <rect x="314" y="276" width="30" height="8" rx="2" fill="#7DD3FC"/>
+            <text x="302" y="334" text-anchor="middle" fill="#051C2C" font-size="16" font-weight="900">250 kW</text>
+            <text x="302" y="354" text-anchor="middle" fill="#005EB8" font-size="13.5" font-weight="800">522 kWh</text>
+            <line x1="234" y1="372" x2="370" y2="372" stroke="#BAE6FD"/>
+            <text x="302" y="396" text-anchor="middle" fill="#005EB8" font-size="12" font-weight="800">最優 IRR：44.81%</text>
+            <text x="302" y="418" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="600">年收益破 200 萬 / NPV 佳</text>
+            <text x="302" y="446" text-anchor="middle" fill="#005EB8" font-size="11.5" font-weight="800">適用：800–1,500kW</text>
+            <text x="302" y="464" text-anchor="middle" fill="#334155" font-size="10.5">典型用電大戶首選</text>
+
+            <!-- 3 Units -->
+            <rect x="408" y="188" width="170" height="296" rx="12" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="493" y="216" text-anchor="middle" fill="#475569" font-size="14" font-weight="800">3 台標準櫃</text>
+            <!-- 3 Cabinets Icon -->
+            <rect x="434" y="236" width="34" height="72" rx="5" fill="#0A2540"/>
+            <rect x="476" y="236" width="34" height="72" rx="5" fill="#0A2540"/>
+            <rect x="518" y="236" width="34" height="72" rx="5" fill="#0A2540"/>
+            <text x="493" y="334" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">375 kW</text>
+            <text x="493" y="354" text-anchor="middle" fill="#64748b" font-size="13" font-weight="600">783 kWh</text>
+            <line x1="428" y1="372" x2="558" y2="372" stroke="#D8E0E9"/>
+            <text x="493" y="396" text-anchor="middle" fill="#475569" font-size="11.5">最優 IRR：42.84%</text>
+            <text x="493" y="418" text-anchor="middle" fill="#64748b" font-size="11">規模化補助最高 391 萬</text>
+            <text x="493" y="446" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">適用：1,500kW+</text>
+            <text x="493" y="464" text-anchor="middle" fill="#64748b" font-size="10.5">半導體/化纖義務大戶</text>
+
+            <!-- Bottom Right: 15-Year SOH Battery Degradation Curve -->
+            <rect x="620" y="130" width="564" height="380" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="646" y="164" fill="#051C2C" font-size="15" font-weight="800">保守財務假設：15 年 LFP 電池容量衰減曲線 (SOH)</text>
+            <text x="646" y="184" fill="#64748b" font-size="12">第 1 年 0% 衰減；第 2–15 年每年等額衰減 2.0%，第 15 年仍保有 72% 容量</text>
+
+            <!-- Axes -->
+            <line x1="680" y1="430" x2="1146" y2="430" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="680" y1="220" x2="680" y2="430" stroke="#94a3b8" stroke-width="1.5"/>
+            <!-- Horizontal grid -->
+            <line x1="680" y1="230" x2="1146" y2="230" stroke="#f1f5f9"/>
+            <line x1="680" y1="296" x2="1146" y2="296" stroke="#f1f5f9"/>
+            <line x1="680" y1="363" x2="1146" y2="363" stroke="#f1f5f9"/>
+
+            <text x="670" y="234" text-anchor="end" fill="#64748b" font-size="11">100%</text>
+            <text x="670" y="300" text-anchor="end" fill="#64748b" font-size="11">85%</text>
+            <text x="670" y="367" text-anchor="end" fill="#64748b" font-size="11">70%</text>
+            <text x="670" y="434" text-anchor="end" fill="#64748b" font-size="11">55%</text>
+
+            <!-- Area Under SOH Curve -->
+            <path d="M680 230 L713 230 L1146 354 L1146 430 L680 430 Z" fill="#E6F0FA" opacity="0.5"/>
+            <!-- SOH Line -->
+            <path d="M680 230 L713 230 L1146 354" fill="none" stroke="#005EB8" stroke-width="3.5" stroke-linecap="round"/>
+
+            <!-- Key Points -->
+            <circle cx="713" cy="230" r="5" fill="#005EB8"/>
+            <text x="722" y="218" fill="#005EB8" font-size="12" font-weight="800">Y1: 100%</text>
+
+            <circle cx="914" cy="288" r="5" fill="#0A2540"/>
+            <text x="920" y="274" fill="#0A2540" font-size="12" font-weight="700">Y7 (貸款結清): 88%</text>
+
+            <circle cx="1146" cy="354" r="6" fill="#d97706"/>
+            <text x="1140" y="340" text-anchor="end" fill="#b45309" font-size="12" font-weight="800">Y15: 72.0%</text>
+
+            <!-- X Axis labels -->
+            <text x="680" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y0</text>
+            <text x="713" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y1</text>
+            <text x="813" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y4</text>
+            <text x="914" y="450" text-anchor="middle" fill="#005EB8" font-size="11" font-weight="700">Y7</text>
+            <text x="1030" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y11</text>
+            <text x="1146" y="450" text-anchor="middle" fill="#64748b" font-size="11">Y15</text>
+
+            <!-- Bottom Note -->
+            <rect x="646" y="466" width="512" height="30" rx="6" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="902" y="485" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="600">所有 IRR 與 15 年自由現金流精算皆已扣除此衰減，絕不虛報長尾收益</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 進金生 BTM 算力平台系統參數規格 (config.bess: 125kW / 261kWh / RTE 90% / Degradation 2%/yr)</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 06 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 07: 6x3 STRATEGY IRR HEATMAP (矩陣實證) (1:15)
+           ============================================================ -->
+      <section class="slide" data-title="策略實證｜6×3 運營策略 IRR 熱力矩陣" data-time="1:15" data-notes-conclusion="這張 6×3 矩陣清楚證明：是否導入『聚合商即時備轉』，是決定表後儲能 IRR 能否翻倍的核心分水嶺。" data-notes-detail="我們以 1,000kW 降至 900kW、機械製造業高壓二段式為基準：純電價套利 IRR 約 20%；疊加日選 2h 增加約 3%；但只要接入『即時備轉聚合商』，IRR 立刻暴衝 15.5 到 24.5 個百分點！全策略疊加下，1 台達 46.22%，2 台達 44.81%，兼顧最高絕對現金流與 2 小時滿載放電，是 800~1500kW 大戶的黃金解。" data-notes-next="44.81% IRR 背後每一年的現金流、銀行本利攤還與稅後淨利長什麼樣子？我們看下一頁 15 年 DCF 模型。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">06 ｜ STRATEGY MATRIX 策略實證</span>
+            <span class="mk-archetype">版型 1 / 矩陣熱力圖（6 大策略 × 3 種規模）</span>
+          </div>
+          <h2 class="mk-action-title">導入「聚合商即時備轉」使 IRR 躍升 15.5–24.5%；全策略疊加下 2 台機組（522kWh）為大戶黃金平衡點，IRR 達 44.81%</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Heatmap Table Container -->
+            <rect x="0" y="6" width="800" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="24" y="36" fill="#051C2C" font-size="14.5" font-weight="800">基準情境 6×3 運營策略 IRR 熱力矩陣（1,000kW➔900kW・高壓二段式・C26）</text>
+
+            <!-- Table Header -->
+            <rect x="20" y="52" width="760" height="44" rx="8" fill="#051C2C"/>
+            <text x="38" y="79" fill="#ffffff" font-size="12.5" font-weight="700">運營價值堆疊策略</text>
+            <text x="415" y="79" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="700">1 台 (261kWh)</text>
+            <text x="565" y="79" text-anchor="middle" fill="#7DD3FC" font-size="13" font-weight="800">★ 2 台 (522kWh)</text>
+            <text x="710" y="79" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="700">3 台 (783kWh)</text>
+
+            <!-- Row 1 -->
+            <rect x="20" y="106" width="760" height="58" rx="8" fill="#F4F6F9"/>
+            <text x="38" y="132" fill="#334155" font-size="13" font-weight="700">1. 純電價套利（單純移峰）</text>
+            <text x="38" y="150" fill="#64748b" font-size="11">僅執行離峰充、夜尖峰放</text>
+            <rect x="355" y="114" width="120" height="42" rx="6" fill="#D8E0E9"/><text x="415" y="140" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">21.05%</text>
+            <rect x="505" y="114" width="120" height="42" rx="6" fill="#D8E0E9"/><text x="565" y="140" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">20.35%</text>
+            <rect x="650" y="114" width="120" height="42" rx="6" fill="#D8E0E9"/><text x="710" y="140" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">19.34%</text>
+
+            <!-- Row 2 -->
+            <rect x="20" y="172" width="760" height="58" rx="8" fill="#ffffff"/>
+            <text x="38" y="198" fill="#334155" font-size="13" font-weight="700">2. 電價套利 ＋ 日選 2h DR</text>
+            <text x="38" y="216" fill="#64748b" font-size="11">疊加台電 2 小時抑低回饋 (+3.1% IRR)</text>
+            <rect x="355" y="180" width="120" height="42" rx="6" fill="#E6F0FA"/><text x="415" y="206" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="700">24.37%</text>
+            <rect x="505" y="180" width="120" height="42" rx="6" fill="#E6F0FA"/><text x="565" y="206" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="700">23.49%</text>
+            <rect x="650" y="180" width="120" height="42" rx="6" fill="#E6F0FA"/><text x="710" y="206" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="700">22.28%</text>
+
+            <!-- Row 3 -->
+            <rect x="20" y="238" width="760" height="58" rx="8" fill="#F4F6F9"/>
+            <text x="38" y="264" fill="#334155" font-size="13" font-weight="700">3. 電價套利 ＋ 即時備轉 (單一)</text>
+            <text x="38" y="282" fill="#64748b" font-size="11">單一用戶自投 ETP (+6.3% IRR)</text>
+            <rect x="355" y="246" width="120" height="42" rx="6" fill="#BAE6FD"/><text x="415" y="272" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="800">27.56%</text>
+            <rect x="505" y="246" width="120" height="42" rx="6" fill="#BAE6FD"/><text x="565" y="272" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="800">26.69%</text>
+            <rect x="650" y="246" width="120" height="42" rx="6" fill="#BAE6FD"/><text x="710" y="272" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="800">25.40%</text>
+
+            <!-- Row 4 -->
+            <rect x="20" y="304" width="760" height="58" rx="8" fill="#ffffff"/>
+            <text x="38" y="330" fill="#005EB8" font-size="13" font-weight="800">4. 電價套利 ＋ 即時備轉 (聚合)</text>
+            <text x="38" y="348" fill="#005EB8" font-size="11" font-weight="600">聚合商規模效應，IRR 暴漲 +15.5%</text>
+            <rect x="355" y="312" width="120" height="42" rx="6" fill="#00A3E0"/><text x="415" y="338" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">37.10%</text>
+            <rect x="505" y="312" width="120" height="42" rx="6" fill="#00A3E0"/><text x="565" y="338" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">35.89%</text>
+            <rect x="650" y="312" width="120" height="42" rx="6" fill="#00A3E0"/><text x="710" y="338" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">34.19%</text>
+
+            <!-- Row 5 -->
+            <rect x="20" y="370" width="760" height="58" rx="8" fill="#F4F6F9"/>
+            <text x="38" y="396" fill="#334155" font-size="13" font-weight="700">5. 套利 ＋ 日選 2h ＋ 即時 (單一)</text>
+            <text x="38" y="414" fill="#64748b" font-size="11">三合一單一投標模式</text>
+            <rect x="355" y="378" width="120" height="42" rx="6" fill="#00A3E0"/><text x="415" y="404" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">35.25%</text>
+            <rect x="505" y="378" width="120" height="42" rx="6" fill="#00A3E0"/><text x="565" y="404" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">34.20%</text>
+            <rect x="650" y="378" width="120" height="42" rx="6" fill="#00A3E0"/><text x="710" y="404" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">32.74%</text>
+
+            <!-- Row 6 (HERO OPTIMAL) -->
+            <rect x="20" y="436" width="760" height="62" rx="8" fill="#E6F0FA" stroke="#005EB8" stroke-width="2"/>
+            <text x="38" y="463" fill="#005EB8" font-size="13.5" font-weight="900">6. 套利 ＋ 日選 2h ＋ 即時 (聚合) 🏆</text>
+            <text x="38" y="483" fill="#0A2540" font-size="11" font-weight="700">全價值堆疊最優解（較純套利 +24.5% IRR）</text>
+            <rect x="355" y="445" width="120" height="44" rx="6" fill="#005EB8"/><text x="415" y="473" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">46.22%</text>
+            <!-- GOLDEN CELL -->
+            <rect x="502" y="443" width="126" height="48" rx="8" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+            <text x="565" y="473" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">44.81%</text>
+            <rect x="650" y="445" width="120" height="44" rx="6" fill="#005EB8"/><text x="710" y="473" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">42.84%</text>
+
+            <!-- Right Panel: McKinsey So-What Insights -->
+            <rect x="822" y="6" width="362" height="162" rx="14" fill="#051C2C"/>
+            <text x="846" y="36" fill="#fbbf24" font-size="12" font-weight="800">關鍵發現 01 ｜ 聚合商超額紅利</text>
+            <text x="846" y="78" fill="#ffffff" font-size="34" font-weight="900">+15.5%<tspan font-size="18" fill="#fbbf24"> ~ 24.5%</tspan></text>
+            <text x="846" y="108" fill="#cbd5e1" font-size="12.5">聚合商統籌投標具規模效應與調度彈性，</text>
+            <text x="846" y="130" fill="#cbd5e1" font-size="12.5">扣除分成後淨收益仍較單一用戶翻倍，</text>
+            <text x="846" y="152" fill="#7DD3FC" font-size="12.5" font-weight="700">直接拉升整體 IRR 近 10+ 個百分點。</text>
+
+            <rect x="822" y="184" width="362" height="154" rx="14" fill="#ffffff" stroke="#005EB8" stroke-width="1.5"/>
+            <text x="846" y="214" fill="#005EB8" font-size="12" font-weight="800">關鍵發現 02 ｜ 為何主推「2 台機組」？</text>
+            <text x="846" y="244" fill="#051C2C" font-size="13.5" font-weight="800">IRR (44.81%) ✕ 絕對淨現值 (NPV) 黃金點</text>
+            <text x="846" y="272" fill="#475569" font-size="12">• 1 台 IRR 雖高 1.4%，但總收益規模較小</text>
+            <text x="846" y="294" fill="#475569" font-size="12">• 2 台 (522kWh) 年收益破 200 萬、償債期</text>
+            <text x="846" y="316" fill="#005EB8" font-size="12" font-weight="700">  年淨流入即破百萬，最受企業 CFO 青睞。</text>
+
+            <rect x="822" y="354" width="362" height="156" rx="14" fill="#E6F0FA" stroke="#BAE6FD" stroke-width="1.5"/>
+            <text x="846" y="384" fill="#0A2540" font-size="12" font-weight="800">業務提案決策準則 (Rule of Thumb)</text>
+            <text x="846" y="414" fill="#051C2C" font-size="12.5" font-weight="700">1. 絕不報「純套利」方案（競爭力不足）</text>
+            <text x="846" y="440" fill="#051C2C" font-size="12.5" font-weight="700">2. 標配「套利＋日選 2h＋聚合即時備轉」</text>
+            <text x="846" y="466" fill="#051C2C" font-size="12.5" font-weight="700">3. 800–1,500kW 大戶優先鎖定 2 台標準櫃</text>
+            <text x="846" y="492" fill="#005EB8" font-size="11.5" font-weight="600">→ 現場可用進金生算力平台依實測 AMI 即時重算</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 進金生 BTM 算力平台 18 組方案評估結果 (evaluation_result.json / 收益組成與成本現金流.xlsx)</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 07 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 08: 15-YEAR DCF CASHFLOW & FINANCING (連鎖+現金流) (1:15)
+           ============================================================ -->
+      <section class="slide" data-title="財務精算｜15 年專案融資結構與自由現金流" data-time="1:15" data-notes-conclusion="我們採用銀行專案融資常見的 30% 自籌、70% 貸款結構，2 台機組在未計入政府補助前，只需 2.3 年即可靜態回本。" data-notes-detail="第 0 年企業僅需拿出約 156.6 萬自籌款；第 1 到 7 年就算扣除維運保險 41 萬、銀行本利攤還 55 萬與營所稅 16 萬，每年淨自由現金流仍高達 90 到 103 萬！第 8 年銀行貸款結清後進入無負債純利期，每年淨流入更跳升至 118 到 135 萬元。" data-notes-next="剛才這份漂亮的財報還『完全沒算』經濟部每 MWh 500 萬的補助！如果疊加補助會發生什麼事？請看下一頁。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">07 ｜ FINANCIAL MODEL 15 年專案融資精算 (DCF)</span>
+            <span class="mk-archetype">版型 4：連鎖時序＋現金流瀑布圖</span>
+          </div>
+          <h2 class="mk-action-title">採「30% 自籌＋70% 專案融資（2% / 7年）」結構，2 台機組前 7 年年淨流入 90–103 萬、第 8 年起破 120 萬，2.3 年靜態回本</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Financing Assumptions Strip -->
+            <rect x="0" y="4" width="1184" height="62" rx="10" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="24" y="29" fill="#005EB8" font-size="11.5" font-weight="800">專案融資結構</text>
+            <text x="24" y="50" fill="#051C2C" font-size="13.5" font-weight="800">30% 自籌 (-156.6萬) ＋ 70% 貸款</text>
+            <line x1="278" y1="16" x2="278" y2="54" stroke="#D8E0E9"/>
+            <text x="298" y="29" fill="#005EB8" font-size="11.5" font-weight="800">貸款條件 (PMT)</text>
+            <text x="298" y="50" fill="#051C2C" font-size="13.5" font-weight="800">年息 2.0% ｜ 7 年本利平均攤還</text>
+            <line x1="548" y1="16" x2="548" y2="54" stroke="#D8E0E9"/>
+            <text x="568" y="29" fill="#005EB8" font-size="11.5" font-weight="800">OPEX 維運保險</text>
+            <text x="568" y="50" fill="#051C2C" font-size="13.5" font-weight="800">固定 18萬/台 ＋ 變動 1% ＋ 保險 1.5%</text>
+            <line x1="872" y1="16" x2="872" y2="54" stroke="#D8E0E9"/>
+            <text x="892" y="29" fill="#005EB8" font-size="11.5" font-weight="800">稅務與折舊</text>
+            <text x="892" y="50" fill="#051C2C" font-size="13.5" font-weight="800">營所稅 20% ｜ 15 年直線折舊</text>
+
+            <!-- Main 15-Year FCFE Chart -->
+            <rect x="0" y="82" width="840" height="428" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="26" y="114" fill="#051C2C" font-size="15" font-weight="800">2 台機組（最優策略・無補助基準）15 年自由現金流 (FCFE) 演進圖</text>
+            <text x="26" y="134" fill="#64748b" font-size="12">單位：新台幣萬元 ｜ 長條圖：年度淨現金流 (FCFE) ｜ 折線圖：累計淨現金流</text>
+
+            <!-- Phase Backgrounds -->
+            <rect x="116" y="150" width="320" height="290" fill="#E6F0FA" opacity="0.5"/>
+            <text x="276" y="170" text-anchor="middle" fill="#005EB8" font-size="11.5" font-weight="800">第 1–7 年：營運＋償債期（年淨流入 90–103萬）</text>
+            <rect x="442" y="150" width="372" height="290" fill="#fefce8" opacity="0.45"/>
+            <text x="628" y="170" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="800">第 8–15 年：無負債純利期（年淨流入 118–135萬）</text>
+
+            <!-- Zero Baseline (y=360) -->
+            <line x1="60" y1="360" x2="818" y2="360" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="60" y1="290" x2="818" y2="290" stroke="#D8E0E9"/>
+            <line x1="60" y1="220" x2="818" y2="220" stroke="#D8E0E9"/>
+            <text x="52" y="425" text-anchor="end" fill="#dc2626" font-size="10.5">-160</text>
+            <text x="52" y="364" text-anchor="end" fill="#475569" font-size="10.5">0</text>
+            <text x="52" y="294" text-anchor="end" fill="#475569" font-size="10.5">+100</text>
+            <text x="52" y="224" text-anchor="end" fill="#475569" font-size="10.5">+200</text>
+
+            <!-- Bars Y0..Y15 (x step 45px, start x=74) -->
+            <!-- Y0: -156.6 (down 64px) -->
+            <rect x="74" y="360" width="28" height="64" rx="4" fill="#dc2626"/>
+            <text x="88" y="438" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="800">-157</text>
+
+            <!-- Y1..Y7 (around 90..103 -> height ~66..72px) -->
+            <rect x="120" y="288" width="28" height="72" rx="4" fill="#005EB8"/>
+            <rect x="165" y="290" width="28" height="70" rx="4" fill="#005EB8"/>
+            <rect x="210" y="292" width="28" height="68" rx="4" fill="#005EB8"/>
+            <rect x="255" y="294" width="28" height="66" rx="4" fill="#005EB8"/>
+            <rect x="300" y="295" width="28" height="65" rx="4" fill="#005EB8"/>
+            <rect x="345" y="296" width="28" height="64" rx="4" fill="#005EB8"/>
+            <rect x="390" y="298" width="28" height="62" rx="4" fill="#005EB8"/>
+
+            <!-- Y8..Y15 (135 down to 118 -> height 95 down to 82px) -->
+            <rect x="448" y="265" width="28" height="95" rx="4" fill="#d97706"/>
+            <rect x="493" y="267" width="28" height="93" rx="4" fill="#d97706"/>
+            <rect x="538" y="269" width="28" height="91" rx="4" fill="#d97706"/>
+            <rect x="583" y="271" width="28" height="89" rx="4" fill="#d97706"/>
+            <rect x="628" y="273" width="28" height="87" rx="4" fill="#d97706"/>
+            <rect x="673" y="275" width="28" height="85" rx="4" fill="#d97706"/>
+            <rect x="718" y="277" width="28" height="83" rx="4" fill="#d97706"/>
+            <rect x="763" y="279" width="28" height="81" rx="4" fill="#d97706"/>
+
+            <!-- Cumulative Cashflow Trend Line (Scaled visually) -->
+            <path d="M88 424 L134 385 L179 348 L224 316 L269 292 L314 274 L359 258 L404 244 L462 224 L507 208 L552 195 L597 184 L642 174 L687 166 L732 159 L777 152"
+                  fill="none" stroke="#051C2C" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Breakeven Marker (~Y2.3) -->
+            <circle cx="170" cy="356" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+            <rect x="134" y="218" width="132" height="32" rx="6" fill="#051C2C"/>
+            <text x="200" y="238" text-anchor="middle" fill="#7DD3FC" font-size="11.5" font-weight="800">★ 2.3 年靜態回本</text>
+            <line x1="180" y1="250" x2="170" y2="350" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+            <!-- X Axis Year Labels -->
+            <text x="88" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y0</text>
+            <text x="134" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y1</text>
+            <text x="179" y="460" text-anchor="middle" fill="#10b981" font-size="10.5" font-weight="800">Y2</text>
+            <text x="224" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y3</text>
+            <text x="314" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y5</text>
+            <text x="404" y="460" text-anchor="middle" fill="#005EB8" font-size="10.5" font-weight="800">Y7</text>
+            <text x="462" y="460" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800">Y8</text>
+            <text x="597" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y11</text>
+            <text x="777" y="460" text-anchor="middle" fill="#051C2C" font-size="10.5" font-weight="800">Y15</text>
+
+            <!-- Legend -->
+            <rect x="74" y="478" width="12" height="12" rx="2" fill="#005EB8"/>
+            <text x="92" y="489" fill="#475569" font-size="11.5">償債期 FCFE</text>
+            <rect x="188" y="478" width="12" height="12" rx="2" fill="#d97706"/>
+            <text x="206" y="489" fill="#475569" font-size="11.5">無債純利期 FCFE</text>
+            <line x1="330" y1="484" x2="354" y2="484" stroke="#051C2C" stroke-width="3"/>
+            <text x="362" y="489" fill="#051C2C" font-size="11.5" font-weight="700">15 年累計自由現金流趨勢</text>
+
+            <!-- Right Panel: Year 1-7 Annual P&L Waterfall -->
+            <rect x="860" y="82" width="324" height="428" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="884" y="114" fill="#051C2C" font-size="14.5" font-weight="800">單年損益與現金流拆解 (Y1–Y7)</text>
+            <text x="884" y="134" fill="#64748b" font-size="11.5">2 台標準櫃 (522kWh) 年度均值</text>
+
+            <rect x="884" y="154" width="276" height="46" rx="8" fill="#E6F0FA" stroke="#BAE6FD"/>
+            <text x="900" y="182" fill="#005EB8" font-size="13" font-weight="700">年度總營運收益</text>
+            <text x="1144" y="182" text-anchor="end" fill="#005EB8" font-size="16" font-weight="900">+208 萬</text>
+
+            <rect x="884" y="212" width="276" height="42" rx="8" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="900" y="238" fill="#475569" font-size="12.5">(-) OPEX 維運與保險</text>
+            <text x="1144" y="238" text-anchor="end" fill="#64748b" font-size="14" font-weight="700">-41 萬</text>
+
+            <rect x="884" y="264" width="276" height="42" rx="8" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="900" y="290" fill="#475569" font-size="12.5">(-) 銀行本利攤還 (前7年)</text>
+            <text x="1144" y="290" text-anchor="end" fill="#64748b" font-size="14" font-weight="700">-55 萬</text>
+
+            <rect x="884" y="316" width="276" height="42" rx="8" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="900" y="342" fill="#475569" font-size="12.5">(-) 營利事業所得稅 (20%)</text>
+            <text x="1144" y="342" text-anchor="end" fill="#64748b" font-size="14" font-weight="700">-16 萬</text>
+
+            <line x1="884" y1="374" x2="1160" y2="374" stroke="#051C2C" stroke-width="1.5"/>
+
+            <rect x="884" y="388" width="276" height="102" rx="10" fill="#051C2C"/>
+            <text x="902" y="414" fill="#7DD3FC" font-size="12" font-weight="700">稅後自由現金流 (FCFE)</text>
+            <text x="902" y="452" fill="#ffffff" font-size="28" font-weight="900">90–103 <tspan font-size="14" font-weight="600" fill="#BAE6FD">萬/年</tspan></text>
+            <text x="902" y="478" fill="#fbbf24" font-size="11.5" font-weight="700">第 8 年無債後躍升至 118–135 萬/年</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 進金生 18 分頁完整財務活頁簿 (收益組成與成本現金流.xlsx)；靜態回收期 2.2–2.5 年、動態折現回收期 3.1 年</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 08 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 09: POLICY GAME-CHANGER - MOEA 5M/MWh SUBSIDY (對立論法) (1:15)
+           ============================================================ -->
+      <section class="slide" data-title="政策核彈｜經濟部每 MWh 500 萬補助 × 近零首付" data-time="1:15" data-notes-conclusion="接下來是整場簡報最具震撼力的政策核彈：經濟部能源署針對國產鋰系電芯表後儲能，提供每 MWh 新台幣 500 萬元高額補助！" data-notes-detail="請直接看左右對照：以 2 台 522kWh 標準櫃為例，原本企業需自籌 156.6 萬元，IRR 是 44.81%、2.3 年回本。但只要選用國內產製鋰系電芯並通過檢驗，可獲得 261 萬元補助——直接全額覆蓋 30% 自籌款！企業幾乎『零首付』上馬，專案 IRR 爆發性突破 80%，回收期壓縮至 1.2 年以內。" data-notes-next="既然補助綁定國產電芯與安全認證，台灣在地檢測的時程與費用會不會卡關？請看下一頁標檢局的最新配套。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">08 ｜ POLICY CATALYST 政策核彈與資本槓桿</span>
+            <span class="mk-archetype">版型 6：對立論法（無補助 As-Is vs. 疊加補助 To-Be）</span>
+          </div>
+          <h2 class="mk-action-title">疊加經濟部「每 MWh 500 萬補助」後，2 台機組獲補 NT$ 261 萬達成「近零首付」，IRR 飆破 80%、1.2 年內極速回本</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left Side: As-Is (No Subsidy) -->
+            <rect x="0" y="10" width="540" height="496" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="0" y="10" width="540" height="48" rx="14" fill="#f1f5f9"/>
+            <rect x="0" y="42" width="540" height="16" fill="#f1f5f9"/>
+            <text x="28" y="41" fill="#475569" font-size="16" font-weight="800">基準方案 (As-Is)：無政策補助（進口或未申請）</text>
+
+            <!-- Metrics Grid As-Is -->
+            <text x="28" y="92" fill="#64748b" font-size="12.5" font-weight="700">2 台標準櫃 (0.522 MWh) 自有資金投入 (30% Equity)</text>
+            <rect x="28" y="106" width="484" height="58" rx="10" fill="#F4F6F9" stroke="#cbd5e1"/>
+            <text x="48" y="142" fill="#334155" font-size="24" font-weight="900">NT$ 156.6 萬</text>
+            <text x="492" y="140" text-anchor="end" fill="#64748b" font-size="12.5">需企業自籌全額 30% 首付</text>
+
+            <text x="28" y="198" fill="#64748b" font-size="12.5" font-weight="700">政府設備補助款</text>
+            <rect x="28" y="212" width="484" height="50" rx="10" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="48" y="243" fill="#94a3b8" font-size="20" font-weight="800">NT$ 0 元</text>
+
+            <text x="28" y="296" fill="#64748b" font-size="12.5" font-weight="700">專案內部報酬率 (IRR) 與回收年限</text>
+            <rect x="28" y="310" width="234" height="92" rx="10" fill="#f1f5f9"/>
+            <text x="46" y="338" fill="#64748b" font-size="12">專案 IRR</text>
+            <text x="46" y="382" fill="#334155" font-size="32" font-weight="900">44.81%</text>
+
+            <rect x="278" y="310" width="234" height="92" rx="10" fill="#f1f5f9"/>
+            <text x="296" y="338" fill="#64748b" font-size="12">靜態投資回收期</text>
+            <text x="296" y="382" fill="#334155" font-size="32" font-weight="900">2.3 <tspan font-size="16">年</tspan></text>
+
+            <rect x="28" y="424" width="484" height="58" rx="10" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="48" y="458" fill="#64748b" font-size="13">財務評估：已具高度投資吸引力，但仍須編列期初 CAPEX 預算</text>
+
+            <!-- Center Transformation Arrow -->
+            <circle cx="592" cy="258" r="34" fill="#d97706"/>
+            <text x="592" y="253" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">疊加</text>
+            <text x="592" y="271" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="800">補助</text>
+
+            <!-- Right Side: To-Be (With MOEA 5M/MWh Subsidy - HERO) -->
+            <rect x="644" y="10" width="540" height="496" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+            <rect x="644" y="10" width="540" height="48" rx="14" fill="#005EB8"/>
+            <rect x="644" y="42" width="540" height="16" fill="#005EB8"/>
+            <text x="672" y="41" fill="#ffffff" font-size="16" font-weight="900">殺手級方案 (To-Be)：國產電芯 ＋ 經濟部補助 🏆</text>
+
+            <!-- Metrics Grid To-Be -->
+            <text x="672" y="92" fill="#92400e" font-size="12.5" font-weight="800">政府補助試算：0.522 MWh × 500 萬元/MWh</text>
+            <rect x="672" y="106" width="484" height="58" rx="10" fill="#d97706"/>
+            <text x="692" y="143" fill="#ffffff" font-size="26" font-weight="900">+ NT$ 261.0 萬</text>
+            <text x="1136" y="141" text-anchor="end" fill="#fef3c7" font-size="12.5" font-weight="700">直接補助現金折抵 CAPEX</text>
+
+            <text x="672" y="198" fill="#005EB8" font-size="12.5" font-weight="800">淨自有資金出資額（補助 261 萬 &gt; 自籌 156.6 萬）</text>
+            <rect x="672" y="212" width="484" height="50" rx="10" fill="#E6F0FA" stroke="#005EB8" stroke-width="1.8"/>
+            <text x="692" y="244" fill="#005EB8" font-size="22" font-weight="900">近「零首付」出資上馬！</text>
+            <text x="1136" y="243" text-anchor="end" fill="#0A2540" font-size="12" font-weight="700">打破大戶 CAPEX 心理門檻</text>
+
+            <text x="672" y="296" fill="#92400e" font-size="12.5" font-weight="800">專案內部報酬率 (IRR) 與回收年限爆發</text>
+            <rect x="672" y="310" width="234" height="92" rx="10" fill="#051C2C"/>
+            <text x="690" y="338" fill="#7DD3FC" font-size="12" font-weight="700">補助後專案 IRR</text>
+            <text x="690" y="382" fill="#fbbf24" font-size="34" font-weight="900">80%+</text>
+
+            <rect x="922" y="310" width="234" height="92" rx="10" fill="#051C2C"/>
+            <text x="940" y="338" fill="#7DD3FC" font-size="12" font-weight="700">靜態投資回收期</text>
+            <text x="940" y="382" fill="#ffffff" font-size="32" font-weight="900">&lt; 1.2 <tspan font-size="16" fill="#7DD3FC">年</tspan></text>
+
+            <rect x="672" y="424" width="484" height="58" rx="10" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="692" y="449" fill="#92400e" font-size="12.5" font-weight="800">★ 申請關鍵門檻（採購策略必看）：</text>
+            <text x="692" y="470" fill="#475569" font-size="12">須採用「國內產製鋰系電池芯」儲能設備，鎖定工業區/科學園區用戶。</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 經濟部能源署「經濟部產業儲能設備設置補助要點」記者會公告 (2026-03-18)；每案上限與申請期程依能源署最新公告核對</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 09 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 10: SAFETY & COMPLIANCE MOAT (結合論法) (1:00)
+           ============================================================ -->
+      <section class="slide" data-title="安全合規｜24 部國家標準與 360 度電在地檢測中心" data-time="1:00" data-notes-conclusion="除了補助，客戶最關心的是廠區儲能的消防安全與送檢時程。經濟部標檢局已同步建置完整的在地驗證護城河。" data-notes-detail="截至 114 年台灣已調和 24 部國際標準，從電池芯推進到系統整合層級；更關鍵的是 115 年正式啟用 360 度電的『國家儲能系統檢測中心』，是國內唯一可執行落下、穿刺、燃燒測試的實驗室。在地檢測直接省下 50% 以上費用並取得國際互認，大幅降低銀行融資的風險溢價。" data-notes-next="具備高報酬、政策補助與國家級安全驗證後，金融機構會怎麼審查這筆投資？我們看安永的『可融資性檢核』與微電網演進。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">09 ｜ SAFETY &amp; VERIFICATION 安全驗證護城河</span>
+            <span class="mk-archetype">版型 3：結合論法（三層安全驗證體系）</span>
+          </div>
+          <h2 class="mk-action-title">經濟部標檢局 24 部國家標準與 360 度電「國家儲能系統檢測中心」落地，檢測費降 50% 並大幅壓低專案融資風險溢價</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Top Goal Banner -->
+            <rect x="242" y="6" width="700" height="72" rx="12" fill="#005EB8"/>
+            <text x="592" y="36" text-anchor="middle" fill="#E6F0FA" font-size="12" font-weight="700">第三方公信力背書 ➔ 專案融資風險溢價最小化</text>
+            <text x="592" y="62" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">兼顧「廠區絕對安全」與「國際認可低成本認證」</text>
+
+            <!-- Upward Arrows from 3 Pillars -->
+            <path d="M190 132 L190 102 L420 102 L420 82" fill="none" stroke="#005EB8" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M592 132 L592 82" fill="none" stroke="#005EB8" stroke-width="2.5"/>
+            <path d="M994 132 L994 102 L764 102 L764 82" fill="none" stroke="#005EB8" stroke-width="2" stroke-dasharray="4 3"/>
+
+            <!-- Pillar 1: 24 National Standards -->
+            <rect x="0" y="136" width="376" height="370" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="0" y="136" width="376" height="10" rx="4" fill="#0A2540"/>
+            <text x="24" y="176" fill="#0A2540" font-size="12" font-weight="800">支柱 01 ｜ 標準體系完備</text>
+            <text x="24" y="224" fill="#051C2C" font-size="40" font-weight="900">24 <tspan font-size="18" font-weight="700">部國家標準</tspan></text>
+            <line x1="24" y1="246" x2="352" y2="246" stroke="#D8E0E9"/>
+            <text x="24" y="278" fill="#051C2C" font-size="13.5" font-weight="700">✓ 從「電池」推進至「系統整合」</text>
+            <text x="24" y="302" fill="#475569" font-size="12.5">涵蓋電芯、電池模組到整櫃系統全類別</text>
+            <text x="24" y="340" fill="#051C2C" font-size="13.5" font-weight="700">✓ 截至 114 年全面調和國際標準</text>
+            <text x="24" y="364" fill="#475569" font-size="12.5">與國際安全與性能規範無縫同步</text>
+            <rect x="24" y="408" width="328" height="74" rx="10" fill="#F4F6F9" stroke="#cbd5e1"/>
+            <text x="40" y="434" fill="#0A2540" font-size="12" font-weight="800">對客戶效益：</text>
+            <text x="40" y="458" fill="#475569" font-size="12">廠務與工安部門審查有法可循，大幅縮短</text>
+            <text x="40" y="474" fill="#475569" font-size="12">內部風險評估與消防核備溝通成本。</text>
+
+            <!-- Pillar 2: 360kWh National Lab (HERO) -->
+            <rect x="404" y="136" width="376" height="370" rx="14" fill="#E6F0FA" stroke="#005EB8" stroke-width="2"/>
+            <rect x="404" y="136" width="376" height="10" rx="4" fill="#005EB8"/>
+            <text x="428" y="176" fill="#005EB8" font-size="12" font-weight="800">支柱 02 ｜ 在地大容量測試能量躍升</text>
+            <text x="428" y="224" fill="#005EB8" font-size="40" font-weight="900">360 <tspan font-size="18" font-weight="700">度電實驗室</tspan></text>
+            <line x1="428" y1="246" x2="756" y2="246" stroke="#BAE6FD"/>
+            <text x="428" y="278" fill="#051C2C" font-size="13.5" font-weight="800">✓ 補足 100 度電以上大容量檢測缺口</text>
+            <text x="428" y="302" fill="#334155" font-size="12.5">完整涵蓋進金生 261kWh 標準儲能櫃</text>
+            <text x="428" y="340" fill="#051C2C" font-size="13.5" font-weight="800">✓ 國內唯一具備「燃燒測試」能力</text>
+            <text x="428" y="364" fill="#334155" font-size="12.5">可執行落下、穿刺、燃燒三大極限試驗</text>
+            <rect x="428" y="408" width="328" height="74" rx="10" fill="#005EB8"/>
+            <text x="444" y="434" fill="#fbbf24" font-size="12" font-weight="800">關鍵里程碑（115 / 2026 年啟用）：</text>
+            <text x="444" y="458" fill="#ffffff" font-size="12">「國家儲能系統檢測中心」正式提供服務，</text>
+            <text x="444" y="474" fill="#E6F0FA" font-size="12">告別過往大容量系統必送海外的瓶頸。</text>
+
+            <!-- Pillar 3: Cost & Time Reduction -->
+            <rect x="808" y="136" width="376" height="370" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="808" y="136" width="376" height="10" rx="4" fill="#d97706"/>
+            <text x="832" y="176" fill="#b45309" font-size="12" font-weight="800">支柱 03 ｜ 成本與時程雙重紅利</text>
+            <text x="832" y="224" fill="#d97706" font-size="40" font-weight="900">-50%<tspan font-size="18" font-weight="700"> 檢測費用</tspan></text>
+            <line x1="832" y1="246" x2="1160" y2="246" stroke="#D8E0E9"/>
+            <text x="832" y="278" fill="#051C2C" font-size="13.5" font-weight="700">✓ 在地檢測省下 50%+ 費用與船運時間</text>
+            <text x="832" y="302" fill="#475569" font-size="12.5">免除跨國送樣排隊，加快案場商轉收租</text>
+            <text x="832" y="340" fill="#051C2C" font-size="13.5" font-weight="700">✓ 國際合作確保測試報告獲國際認可</text>
+            <text x="832" y="364" fill="#475569" font-size="12.5">一次在地檢驗，同步滿足外資銀行與產險要求</text>
+            <rect x="832" y="408" width="328" height="74" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+            <text x="848" y="434" fill="#92400e" font-size="12" font-weight="800">進金生工程管理行動：</text>
+            <text x="848" y="458" fill="#78350f" font-size="12">提前追蹤並預約國家檢測中心排程，確保</text>
+            <text x="848" y="474" fill="#78350f" font-size="12">補助申請與案場併網時程無縫接軌。</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 經濟部標準檢驗局〈經濟部推動產業儲能補助 結合驗證機制提升安全品質〉新聞稿與三項試驗附表 (2026-03-18)</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 10 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 11: BANKABILITY & MICROGRID EVOLUTION (麥肯錫矩陣) (1:00)
+           ============================================================ -->
+      <section class="slide" data-title="可融資性｜安永四大檢核與表後微電網演進" data-time="1:00" data-notes-conclusion="要讓金融機構願意提供 70% 低利專案融資，提案必須通過安永提出的『四大可融資性檢核』，並為未來微電網預留擴充性。" data-notes-detail="左半邊是進金生為客戶準備的四道融資通關驗證：用電型態 AMI 數據實證、五重收益量化財模、國家標準安全與維運 SLA，以及計入 2% 衰減的壓力測試。右半邊展示長期演進：將表後儲能與太陽光電、EMS 及自動切換保護整合，即升級為支撐關鍵營運的『表後微電網』。" data-notes-next="了解了技術、財務與融資框架，不同產業的用電大戶該怎麼切入？請看下一頁的客群精準定額矩陣。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">10 ｜ BANKABILITY &amp; MICROGRID 可融資性與微電網演進</span>
+            <span class="mk-archetype">版型 5：麥肯錫矩陣（檢核清單 ➔ 系統演進）</span>
+          </div>
+          <h2 class="mk-action-title">通過安永「四大可融資性檢核」並整合光電與 EMS，表後儲能將升級為具綠色金融融資潛力的新型表後微電網資產</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left: EY 4 Bankability Checklist Matrix -->
+            <rect x="0" y="6" width="636" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="26" y="38" fill="#051C2C" font-size="15" font-weight="800">表後儲能「可融資性 (Bankability)」四大檢核矩陣</text>
+            <text x="26" y="58" fill="#64748b" font-size="12">對齊銀行綠色金融審查語言，讓專案融資核貸順暢落地</text>
+
+            <!-- Table Header -->
+            <rect x="24" y="76" width="588" height="36" rx="6" fill="#051C2C"/>
+            <text x="42" y="99" fill="#ffffff" font-size="12" font-weight="700">檢核維度 (EY 框架)</text>
+            <text x="220" y="99" fill="#7DD3FC" font-size="12" font-weight="700">進金生 6692 對應交付佐證</text>
+
+            <!-- Row 1 -->
+            <rect x="24" y="122" width="588" height="86" rx="8" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <rect x="24" y="122" width="6" height="86" rx="3" fill="#005EB8"/>
+            <text x="44" y="150" fill="#051C2C" font-size="13.5" font-weight="800">1. 用電型態適配度</text>
+            <text x="44" y="172" fill="#64748b" font-size="11.5">尖峰是否落於傍晚夜間？</text>
+            <text x="220" y="148" fill="#005EB8" font-size="12.5" font-weight="700">✓ 導入台電 AMI 15 分鐘實測需量解析</text>
+            <text x="220" y="170" fill="#475569" font-size="12">自動聚類 24H 負載曲線、尖離峰比與最高需量，</text>
+            <text x="220" y="189" fill="#475569" font-size="12">以真實數據而非假設曲線決定最適機台數。</text>
+
+            <!-- Row 2 -->
+            <rect x="24" y="218" width="588" height="86" rx="8" fill="#ffffff" stroke="#D8E0E9"/>
+            <rect x="24" y="218" width="6" height="86" rx="3" fill="#00A3E0"/>
+            <text x="44" y="246" fill="#051C2C" font-size="13.5" font-weight="800">2. 收益可量化程度</text>
+            <text x="44" y="268" fill="#64748b" font-size="11.5">現金流是否可預測驗證？</text>
+            <text x="220" y="244" fill="#005EB8" font-size="12.5" font-weight="700">✓ 18 分頁 15 年 DCF 活頁簿透明拆解</text>
+            <text x="220" y="266" fill="#475569" font-size="12">獨立列出套利、DR 2h、聚合備轉與契約扣減，</text>
+            <text x="220" y="285" fill="#475569" font-size="12">每一筆現金流皆對應台電公開費率規則。</text>
+
+            <!-- Row 3 -->
+            <rect x="24" y="314" width="588" height="86" rx="8" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <rect x="24" y="314" width="6" height="86" rx="3" fill="#0A2540"/>
+            <text x="44" y="342" fill="#051C2C" font-size="13.5" font-weight="800">3. 設備性能與維運</text>
+            <text x="44" y="364" fill="#64748b" font-size="11.5">安全與責任歸屬是否明確？</text>
+            <text x="220" y="340" fill="#005EB8" font-size="12.5" font-weight="700">✓ 24 部國家標準＋360 度電在地燃燒認證</text>
+            <text x="220" y="362" fill="#475569" font-size="12">上市櫃進金生 (6692) 統包維運＋產險火險 1.5%，</text>
+            <text x="220" y="381" fill="#475569" font-size="12">責任界面單一明確，大幅降低銀行技術風險。</text>
+
+            <!-- Row 4 -->
+            <rect x="24" y="410" width="588" height="86" rx="8" fill="#ffffff" stroke="#D8E0E9"/>
+            <rect x="24" y="410" width="6" height="86" rx="3" fill="#d97706"/>
+            <text x="44" y="438" fill="#051C2C" font-size="13.5" font-weight="800">4. 財務壓力測試</text>
+            <text x="44" y="460" fill="#64748b" font-size="11.5">衰減/市場變動下能否償債？</text>
+            <text x="220" y="436" fill="#b45309" font-size="12.5" font-weight="700">✓ 內建年 2% 電池衰減＋多元策略備援</text>
+            <text x="220" y="458" fill="#475569" font-size="12">即使單純套利 IRR 仍 &gt;20%，全疊加下前 7 年</text>
+            <text x="220" y="477" fill="#475569" font-size="12">EBITDA 達償債額 3 倍以上 (DSCR 強健)。</text>
+
+            <!-- Right: BTM Microgrid Architecture Diagram -->
+            <rect x="658" y="6" width="526" height="504" rx="14" fill="#051C2C"/>
+            <text x="684" y="38" fill="#ffffff" font-size="15.5" font-weight="800">長期演進藍圖：企業「表後微電網」整合架構</text>
+            <text x="684" y="58" fill="#94a3b8" font-size="12">平時極大化節費收益，電網波動/停電時無縫支撐關鍵營運</text>
+
+            <!-- Grid Utility Top -->
+            <rect x="826" y="84" width="190" height="52" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+            <text x="921" y="108" text-anchor="middle" fill="#D8E0E9" font-size="13" font-weight="700">台電外部電網 (Grid)</text>
+            <text x="921" y="126" text-anchor="middle" fill="#94a3b8" font-size="10.5">時間電價 / DR / ETP 交易</text>
+
+            <!-- Bidirectional line to Switch -->
+            <line x1="921" y1="136" x2="921" y2="174" stroke="#7DD3FC" stroke-width="2.5"/>
+
+            <!-- Meter / ATS Switch -->
+            <rect x="801" y="174" width="240" height="44" rx="8" fill="#005EB8" stroke="#00A3E0" stroke-width="1.5"/>
+            <text x="921" y="201" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">智慧電表 AMI ✕ 自動切換保護 (ATS)</text>
+
+            <!-- EMS Core -->
+            <line x1="921" y1="218" x2="921" y2="256" stroke="#7DD3FC" stroke-width="2.5"/>
+            <rect x="746" y="256" width="350" height="72" rx="12" fill="#051C2C" stroke="#fbbf24" stroke-width="2"/>
+            <text x="921" y="284" text-anchor="middle" fill="#fbbf24" font-size="14" font-weight="900">ACMEPOINT EMS 能源管理大腦</text>
+            <text x="921" y="308" text-anchor="middle" fill="#E6F0FA" font-size="11.5">AI 負載預測 ｜ 即時削峰 ｜ 自動投標聚合調度</text>
+
+            <!-- 3 Branch Lines down -->
+            <line x1="800" y1="328" x2="754" y2="372" stroke="#00A3E0" stroke-width="2"/>
+            <line x1="921" y1="328" x2="921" y2="372" stroke="#fbbf24" stroke-width="2.5"/>
+            <line x1="1042" y1="328" x2="1088" y2="372" stroke="#00A3E0" stroke-width="2"/>
+
+            <!-- Node 1: Solar PV -->
+            <rect x="684" y="372" width="144" height="76" rx="10" fill="#1e293b" stroke="#00A3E0"/>
+            <text x="756" y="400" text-anchor="middle" fill="#7DD3FC" font-size="13" font-weight="800">屋頂太陽光電</text>
+            <text x="756" y="422" text-anchor="middle" fill="#cbd5e1" font-size="11">白天發電自用</text>
+            <text x="756" y="438" text-anchor="middle" fill="#94a3b8" font-size="10.5">餘電存入儲能</text>
+
+            <!-- Node 2: BESS (Center Hero) -->
+            <rect x="844" y="372" width="154" height="76" rx="10" fill="#451a03" stroke="#fbbf24" stroke-width="1.8"/>
+            <text x="921" y="400" text-anchor="middle" fill="#fbbf24" font-size="13.5" font-weight="900">BTM 表後儲能</text>
+            <text x="921" y="422" text-anchor="middle" fill="#fef3c7" font-size="11">削峰填谷＋備轉</text>
+            <text x="921" y="438" text-anchor="middle" fill="#fde68a" font-size="10.5">瞬時壓降緩衝</text>
+
+            <!-- Node 3: Critical Loads -->
+            <rect x="1014" y="372" width="144" height="76" rx="10" fill="#1e293b" stroke="#00A3E0"/>
+            <text x="1086" y="400" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="800">關鍵產線負載</text>
+            <text x="1086" y="422" text-anchor="middle" fill="#cbd5e1" font-size="11">晶圓/伺服器/冷卻</text>
+            <text x="1086" y="438" text-anchor="middle" fill="#94a3b8" font-size="10.5">停電不斷電支撐</text>
+
+            <!-- Bottom Summary Strip -->
+            <rect x="684" y="464" width="474" height="30" rx="6" fill="rgba(20,184,166,0.18)"/>
+            <text x="921" y="483" text-anchor="middle" fill="#7DD3FC" font-size="11.5" font-weight="700">從「被動電費支出」全面進化為「支撐營運韌性的收益型資產」</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 安永台灣《表後儲能成企業能源管理關鍵》(2026)、進金生能源服務表後微電網系統設計準則</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 11 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 12: TARGET INDUSTRY SEGMENTATION (BCG 2x2 矩陣) (1:15)
+           ============================================================ -->
+      <section class="slide" data-title="客群策略｜三大高耗能產業精準定額與話術矩陣" data-time="1:15" data-notes-conclusion="不同產業的用電曲線與痛點不同，我們依據『用電連續度/電力品質要求』與『大戶義務/契約容量規模』建立精準定額策略。" data-notes-detail="右上象限是半導體與高階電子，24 小時連續運轉，主打 2~3 台削峰加 UPS 緩衝防晶圓報廢；右下是化纖塑膠等傳統大戶，主打 3 台以上直接抵減 10% 義務免找屋頂；左上是機械與金屬加工，單/兩班制，主打 1~2 台吃滿下午 4 點到 6 點夜尖峰套利與日選 2h DR。" data-notes-next="業務團隊在現場拜訪這三類客戶時，怎麼做到 5 分鐘內拿出專屬的精算數字？請看下一頁我們的數位算力武器。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">11 ｜ GO-TO-MARKET 產業客群精準定額策略</span>
+            <span class="mk-archetype">版型 8：BCG 2×2 策略定位矩陣</span>
+          </div>
+          <h2 class="mk-action-title">依據「尖峰負載特徵」與「大戶義務壓力」精準分群，為半導體、機械加工與傳統製造量身定制最佳機台配置與破冰話術</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Left: BCG 2x2 Matrix SVG -->
+            <rect x="0" y="6" width="620" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="26" y="36" fill="#051C2C" font-size="14.5" font-weight="800">台灣用電大戶錶後儲能 2×2 目標客群定位矩陣</text>
+
+            <!-- Y Axis Label -->
+            <text x="24" y="270" text-anchor="middle" fill="#005EB8" font-size="12" font-weight="800" transform="rotate(-90, 24, 270)">電力品質與瞬時尖峰敏感度（高 ↑）</text>
+            <!-- X Axis Label -->
+            <text x="330" y="496" text-anchor="middle" fill="#005EB8" font-size="12" font-weight="800">契約容量規模與用電大戶義務壓力（高 →）</text>
+
+            <!-- Matrix Grid (x: 56..596, y: 56..464) -->
+            <!-- Q2 Top-Left: Metal / Machinery -->
+            <rect x="56" y="56" width="264" height="198" rx="10" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="74" y="84" fill="#0A2540" font-size="13.5" font-weight="800">機械零組件 / 金屬加工</text>
+            <text x="74" y="106" fill="#64748b" font-size="11.5">單班或兩班制 (08:00–17:00)</text>
+            <rect x="74" y="122" width="110" height="24" rx="12" fill="#D8E0E9"/>
+            <text x="129" y="138" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">建議 1–2 台櫃</text>
+            <text x="74" y="172" fill="#334155" font-size="12">• 痛點：下班前夜尖峰電價高昂</text>
+            <text x="74" y="194" fill="#334155" font-size="12">• 主打：夜尖峰套利＋日選 2h DR</text>
+            <text x="74" y="220" fill="#005EB8" font-size="11.5" font-weight="700">IRR 最高 (44.8%–46.2%)</text>
+
+            <!-- Q1 Top-Right: Semiconductor / AI Data Center (HERO) -->
+            <rect x="332" y="56" width="264" height="198" rx="10" fill="#E6F0FA" stroke="#005EB8" stroke-width="2.2"/>
+            <rect x="498" y="66" width="88" height="22" rx="11" fill="#005EB8"/>
+            <text x="542" y="81" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">★ 優先攻堅</text>
+            <text x="350" y="84" fill="#005EB8" font-size="13.5" font-weight="900">半導體 / 封測 / AI 中心</text>
+            <text x="350" y="106" fill="#0A2540" font-size="11.5">24H 三班連續・高底載＋短時抽載</text>
+            <rect x="350" y="122" width="110" height="24" rx="12" fill="#005EB8"/>
+            <text x="405" y="138" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">建議 2–3 台櫃</text>
+            <text x="350" y="172" fill="#051C2C" font-size="12" font-weight="600">• 痛點：電網壓降即造成晶圓報廢</text>
+            <text x="350" y="194" fill="#051C2C" font-size="12" font-weight="600">• 主打：削峰＋備轉＋廠內 UPS 緩衝</text>
+            <text x="350" y="220" fill="#d97706" font-size="11.5" font-weight="800">兼具 ESG 資產化與不斷電韌性</text>
+
+            <!-- Q3 Bottom-Left: Commercial / Medium Factory -->
+            <rect x="56" y="266" width="264" height="198" rx="10" fill="#F4F6F9" stroke="#D8E0E9" stroke-width="1"/>
+            <text x="74" y="294" fill="#64748b" font-size="13.5" font-weight="800">中小型商辦 / 一般製造</text>
+            <text x="74" y="316" fill="#94a3b8" font-size="11.5">契約容量 &lt; 800kW，無強制義務</text>
+            <rect x="74" y="332" width="110" height="24" rx="12" fill="#f1f5f9"/>
+            <text x="129" y="348" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">觀察 / 1 台切入</text>
+            <text x="74" y="382" fill="#64748b" font-size="12">• 策略：待第二階段標準化量產切入</text>
+            <text x="74" y="404" fill="#64748b" font-size="12">• 透過聚合商打包多案場共享效益</text>
+
+            <!-- Q4 Bottom-Right: Chemical / Plastic / Traditional Heavy -->
+            <rect x="332" y="266" width="264" height="198" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="350" y="294" fill="#92400e" font-size="13.5" font-weight="900">化纖 / 塑膠 / 傳統製造大戶</text>
+            <text x="350" y="316" fill="#b45309" font-size="11.5">經常契約龐大・面臨 10% 義務壓力</text>
+            <rect x="350" y="332" width="124" height="24" rx="12" fill="#d97706"/>
+            <text x="412" y="348" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">建議 3 台以上併聯</text>
+            <text x="350" y="382" fill="#78350f" font-size="12" font-weight="600">• 痛點：缺屋頂種綠電、不願繳代金</text>
+            <text x="350" y="404" fill="#78350f" font-size="12" font-weight="600">• 主打：義務抵減＋聚合備轉＋補助</text>
+            <text x="350" y="430" fill="#b45309" font-size="11.5" font-weight="800">3 台可獲經濟部補助達 391.5 萬</text>
+
+            <!-- Right Panel: Tailored Sales Pitch Playbook -->
+            <rect x="642" y="6" width="542" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="668" y="38" fill="#051C2C" font-size="15" font-weight="800">業務團隊實戰破冰話術 (Tailored Sales Playbook)</text>
+            <text x="668" y="58" fill="#64748b" font-size="12">對準客戶 CFO 與廠務長的真實痛點，一句話切中要害</text>
+
+            <!-- Pitch 1 -->
+            <rect x="668" y="82" width="490" height="126" rx="12" fill="#E6F0FA" stroke="#005EB8" stroke-width="1.5"/>
+            <text x="688" y="110" fill="#005EB8" font-size="13.5" font-weight="900">🎯 半導體 / 封測 / 高階電子（對廠務長＋CFO）</text>
+            <text x="688" y="138" fill="#051C2C" font-size="13" font-weight="600">「這套系統不只每年幫廠區省下並賺進 200 萬電費，</text>
+            <text x="688" y="160" fill="#051C2C" font-size="13" font-weight="600">更能充當毫秒級廠內 UPS 緩衝，預防電網瞬時壓降導</text>
+            <text x="688" y="182" fill="#005EB8" font-size="13" font-weight="800">致千萬晶圓報廢——加上政府補助，幾乎零首付上線。」</text>
+
+            <!-- Pitch 2 -->
+            <rect x="668" y="224" width="490" height="126" rx="12" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="688" y="252" fill="#0A2540" font-size="13.5" font-weight="900">🎯 金屬加工 / 機械零組件（對老闆＋財務長）</text>
+            <text x="688" y="280" fill="#051C2C" font-size="13" font-weight="600">「貴司白天運作、下午 4–6 點最貴的夜尖峰剛好在趕工；</text>
+            <text x="688" y="302" fill="#051C2C" font-size="13" font-weight="600">我們用深夜 2 元低價蓄電、下午尖峰放電並參加日選 2h，</text>
+            <text x="688" y="324" fill="#0A2540" font-size="13" font-weight="800">1–2 台櫃體就能創造 44.8% IRR，不影響任何產線排程。」</text>
+
+            <!-- Pitch 3 -->
+            <rect x="668" y="366" width="490" height="126" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="688" y="394" fill="#92400e" font-size="13.5" font-weight="900">🎯 化纖 / 塑膠 / 傳統製造（對總經理＋永續長）</text>
+            <text x="688" y="422" fill="#051C2C" font-size="13" font-weight="600">「別再煩惱屋頂結構不夠蓋太陽能或白白繳交大戶代金！</text>
+            <text x="688" y="444" fill="#051C2C" font-size="13" font-weight="600">直接裝表後儲能履行 10% 用電大戶義務，同時讓聚合商</text>
+            <text x="688" y="466" fill="#b45309" font-size="13" font-weight="800">幫您每天上電力交易平台收租，法遵直接變成獲利中心。」</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 進金生能源服務 (6692) 用電大戶推案實戰策略矩陣；待辦：盤點進能服現有客戶名單標記傍晚尖峰負載</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 12 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 13: DIGITAL ENABLEMENT - LIVE CALC SOP (連鎖論法) (1:00)
+           ============================================================ -->
+      <section class="slide" data-title="數位賦能｜進金生即時算力平台與雲端提案 SOP" data-time="1:00" data-notes-conclusion="為了把這套麥肯錫論述轉化為簽約率，進金生已建立專屬的『錶後儲能即時算力平台』，現場就能幫客戶做免費健檢。" data-notes-detail="只要 4 個步驟：第一步現場拖曳上傳客戶的台電 15 分鐘 AMI 需量 CSV 或電費單 PDF；第二步瀏覽器百毫秒解析出 24 小時負載曲線與建議機台；第三步直接呈現 6×3 IRR 熱力圖與 15 年現金流；第四步一鍵存入 Supabase 雲端提案庫並匯出 18 分頁 Excel 交給 CFO 或融資銀行。" data-notes-next="最後 45 秒，我們直接提出具體的 30-60-90 天導入行動計畫，協助貴司即刻鎖定補助額度。">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">12 ｜ DIGITAL ENABLEMENT 進金生數位算力賦能</span>
+            <span class="mk-archetype">版型 4：連鎖論法（4 步驟現場推案 SOP）</span>
+          </div>
+          <h2 class="mk-action-title">透過進金生專屬 BTM 算力平台，業務現場上傳台電 AMI 數據即可百毫秒產出 6×3 IRR 矩陣、18 分頁財模與雲端提案</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Process Ribbon Chevron Flow (Top Half) -->
+            <!-- Step 1 -->
+            <path d="M0 24 L268 24 L294 84 L268 144 L0 144 Z" fill="#005EB8"/>
+            <text x="26" y="58" fill="#BAE6FD" font-size="12" font-weight="800">STEP 01 ｜ 現場收件</text>
+            <text x="26" y="88" fill="#ffffff" font-size="18" font-weight="900">拖曳上傳台電數據</text>
+            <text x="26" y="114" fill="#E6F0FA" font-size="12">AMI 15分/逐時 CSV / Excel</text>
+            <text x="26" y="132" fill="#E6F0FA" font-size="12">＋客戶電費單 PDF 直傳雲端</text>
+
+            <!-- Step 2 -->
+            <path d="M284 24 L562 24 L588 84 L562 144 L284 144 L310 84 Z" fill="#0A2540"/>
+            <text x="330" y="58" fill="#BAE6FD" font-size="12" font-weight="800">STEP 02 ｜ 自動診斷</text>
+            <text x="330" y="88" fill="#ffffff" font-size="18" font-weight="900">24H 負載聚類解析</text>
+            <text x="330" y="114" fill="#E6F0FA" font-size="12">計算 Peak 尖峰與 Base 底載</text>
+            <text x="330" y="132" fill="#E6F0FA" font-size="12">自動推薦契約容量與機台數</text>
+
+            <!-- Step 3 -->
+            <path d="M578 24 L856 24 L882 84 L856 144 L578 144 L604 84 Z" fill="#0A2540"/>
+            <text x="624" y="58" fill="#7dd3fc" font-size="12" font-weight="800">STEP 03 ｜ 矩陣精算</text>
+            <text x="624" y="88" fill="#ffffff" font-size="18" font-weight="900">6×3 IRR ＆ 15年 DCF</text>
+            <text x="624" y="114" fill="#e0f2fe" font-size="12">百毫秒生成 18 組策略熱圖</text>
+            <text x="624" y="132" fill="#e0f2fe" font-size="12">即時呈現 15 年自由現金流</text>
+
+            <!-- Step 4 (AMBER HERO) -->
+            <path d="M872 24 L1158 24 L1184 84 L1158 144 L872 144 L898 84 Z" fill="#d97706"/>
+            <text x="918" y="58" fill="#fef3c7" font-size="12" font-weight="800">STEP 04 ｜ 交付融資</text>
+            <text x="918" y="88" fill="#ffffff" font-size="18" font-weight="900">雲端存檔 ＆ Excel 匯出</text>
+            <text x="918" y="114" fill="#fffbeb" font-size="12">寫入 Supabase 提案資料庫</text>
+            <text x="918" y="132" fill="#fffbeb" font-size="12">一鍵匯出 18 分頁融資活頁簿</text>
+
+            <!-- Bottom Cards: Platform Architecture & Live Demo Link -->
+            <rect x="0" y="176" width="380" height="328" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="24" y="210" fill="#005EB8" font-size="14" font-weight="800">⚡ 100% 獨立可控算力核心</text>
+            <line x1="24" y1="226" x2="356" y2="226" stroke="#D8E0E9"/>
+            <text x="24" y="258" fill="#051C2C" font-size="13" font-weight="700">• 零帳號過期與連線限制</text>
+            <text x="24" y="280" fill="#475569" font-size="12">  GitHub Pages 雲端直開，亦支援完全離線運作</text>
+            <text x="24" y="314" fill="#051C2C" font-size="13" font-weight="700">• 跨裝置免設定團隊分享</text>
+            <text x="24" y="336" fill="#475569" font-size="12">  一鍵產生加密連線連結，同事點開即同步提案庫</text>
+            <text x="24" y="370" fill="#051C2C" font-size="13" font-weight="700">• 下一步升級：8,760 小時蒙地卡羅模擬</text>
+            <text x="24" y="392" fill="#475569" font-size="12">  對接案場全年 15 分鐘歷史電表，提升融資核貸率</text>
+            <rect x="24" y="424" width="332" height="58" rx="10" fill="#E6F0FA" stroke="#BAE6FD"/>
+            <text x="40" y="448" fill="#005EB8" font-size="11.5" font-weight="800">線上正式網址 (HTTPS)：</text>
+            <text x="40" y="468" fill="#0A2540" font-size="11" font-weight="600">davidyeh51.github.io/acmepoint-btm-storage-calc/</text>
+
+            <!-- Center & Right: Live Platform Mockup Preview -->
+            <rect x="402" y="176" width="782" height="328" rx="14" fill="#051C2C" stroke="#1e293b" stroke-width="1.5"/>
+            <!-- Browser Chrome Bar -->
+            <rect x="402" y="176" width="782" height="36" rx="14" fill="#1e293b"/>
+            <rect x="402" y="198" width="782" height="14" fill="#1e293b"/>
+            <circle cx="426" cy="194" r="5" fill="#ef4444"/>
+            <circle cx="444" cy="194" r="5" fill="#f59e0b"/>
+            <circle cx="462" cy="194" r="5" fill="#10b981"/>
+            <rect x="488" y="185" width="440" height="18" rx="9" fill="#051C2C"/>
+            <text x="708" y="198" text-anchor="middle" fill="#94a3b8" font-size="10.5">https://davidyeh51.github.io/acmepoint-btm-storage-calc/</text>
+
+            <!-- Mini UI Preview inside Mockup -->
+            <!-- Sidebar -->
+            <rect x="418" y="226" width="142" height="262" rx="8" fill="#ffffff"/>
+            <rect x="430" y="240" width="26" height="26" rx="6" fill="#005EB8"/>
+            <text x="443" y="258" text-anchor="middle" fill="#fff" font-size="13" font-weight="900">A</text>
+            <text x="464" y="252" fill="#051C2C" font-size="10" font-weight="800">ACMEPOINT</text>
+            <text x="464" y="263" fill="#64748b" font-size="8">6692 算力平台</text>
+            <rect x="428" y="280" width="122" height="24" rx="5" fill="#E6F0FA"/>
+            <text x="438" y="296" fill="#005EB8" font-size="10" font-weight="700">● 儲能效益試算</text>
+            <text x="438" y="324" fill="#64748b" font-size="10">○ 團隊提案庫</text>
+            <text x="438" y="348" fill="#64748b" font-size="10">○ 上傳客戶數據</text>
+            <text x="438" y="372" fill="#64748b" font-size="10">○ 標準業務簡報</text>
+            <rect x="428" y="438" width="122" height="38" rx="6" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="489" y="454" text-anchor="middle" fill="#005EB8" font-size="9.5" font-weight="700">Supabase BaaS</text>
+            <text x="489" y="468" text-anchor="middle" fill="#64748b" font-size="8.5">RLS 提案庫＋PDF存檔</text>
+
+            <!-- Main Panel Mockup -->
+            <rect x="574" y="226" width="594" height="84" rx="10" fill="#051C2C" stroke="#00A3E0" stroke-width="1"/>
+            <text x="594" y="254" fill="#7DD3FC" font-size="11" font-weight="700">業務即插即用 ｜ 拖曳客戶台電 CSV / 電費單 PDF</text>
+            <text x="594" y="278" fill="#ffffff" font-size="15" font-weight="800">✓ 已解析 1,000kW 典型大戶 ➔ 自動推薦 2 台標準儲能櫃</text>
+            <rect x="1010" y="246" width="140" height="40" rx="8" fill="#00A3E0"/>
+            <text x="1080" y="271" text-anchor="middle" fill="#051C2C" font-size="12" font-weight="900">前往試算 IRR →</text>
+
+            <!-- Bottom 2 Cards in Mockup -->
+            <rect x="574" y="324" width="290" height="164" rx="10" fill="#ffffff"/>
+            <text x="592" y="350" fill="#051C2C" font-size="12" font-weight="800">即時 6×3 IRR 矩陣引擎</text>
+            <rect x="592" y="366" width="254" height="24" rx="4" fill="#D8E0E9"/><text x="602" y="382" fill="#475569" font-size="10.5">純套利：20.35%</text>
+            <rect x="592" y="396" width="254" height="24" rx="4" fill="#BAE6FD"/><text x="602" y="412" fill="#0A2540" font-size="10.5" font-weight="700">套利＋聚合備轉：35.89%</text>
+            <rect x="592" y="426" width="254" height="36" rx="6" fill="#005EB8"/><text x="602" y="449" fill="#ffffff" font-size="12" font-weight="900">全策略最優解：44.81% (2.3年回本)</text>
+
+            <rect x="878" y="324" width="290" height="164" rx="10" fill="#ffffff"/>
+            <text x="896" y="350" fill="#051C2C" font-size="12" font-weight="800">一鍵輸出融資級交付物</text>
+            <text x="896" y="382" fill="#334155" font-size="11.5">📊 18 分頁完整財務活頁簿 (.xlsx)</text>
+            <text x="896" y="408" fill="#334155" font-size="11.5">☁️ Supabase 提案庫跨團隊檢索</text>
+            <text x="896" y="434" fill="#334155" font-size="11.5">📄 客戶電費單永久關聯存證</text>
+            <text x="896" y="464" fill="#d97706" font-size="11.5" font-weight="800">★ 簡報結束可直接點擊下方切換 Live Demo</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 進金生能源服務 6692 BTM 算力平台 (index.html ✕ supabase-client.js ✕ SheetJS 18-Sheet Exporter)</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 13 / 14</span>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 14: 30-60-90 DAY ACTION PLAN & CTA (連鎖論法) (0:45)
+           ============================================================ -->
+      <section class="slide" data-title="行動路徑｜30-60-90 天導入計畫與即刻行動" data-time="0:45" data-notes-conclusion="總結今天 15 分鐘的簡報：表後儲能已從成本轉型為高報酬資產，現在疊加政府 500 萬/MWh 補助正是黃金窗口。" data-notes-detail="我們建議立刻啟動 30-60-90 天三階段導入：前 30 天由貴司提供最近一期電費單與台電 15 分鐘 AMI 數據，我們免費產出專屬 18 頁財模並核對國產電芯補助資格；第 31~60 天推進專案融資送審與國家檢測中心排程確認；第 61~90 天完成案場建置、併網與聚合商上線收租。" data-notes-next="以上是今天的報告，接下來我們可以直接切換到算力平台進行現場試算，或針對貴司廠區條件進行 Q&A 討論。謝謝各位！">
+        <div class="mk-header">
+          <div class="mk-meta-row">
+            <span class="mk-cat">13 ｜ NEXT STEPS 行動建議與導入路線圖</span>
+            <span class="mk-archetype">版型 4：連鎖論法（30-60-90 天落地計畫）</span>
+          </div>
+          <h2 class="mk-action-title">建議即刻啟動「30-60-90 天導入路徑」，優先完成免費 AMI 精算健檢並搶先鎖定經濟部國產電芯補助額度</h2>
+        </div>
+
+        <div class="mk-body">
+          <svg class="slide-svg" viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+            <!-- Timeline Top Bar -->
+            <line x1="60" y1="54" x2="1124" y2="54" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+            <line x1="60" y1="54" x2="410" y2="54" stroke="#005EB8" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Phase 1 Dot -->
+            <circle cx="190" cy="54" r="18" fill="#005EB8"/>
+            <text x="190" y="59" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">30D</text>
+            <!-- Phase 2 Dot -->
+            <circle cx="592" cy="54" r="18" fill="#0A2540"/>
+            <text x="592" y="59" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">60D</text>
+            <!-- Phase 3 Dot -->
+            <circle cx="994" cy="54" r="18" fill="#d97706"/>
+            <text x="994" y="59" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">90D</text>
+
+            <!-- Phase 1 Card -->
+            <rect x="0" y="92" width="376" height="278" rx="14" fill="#E6F0FA" stroke="#005EB8" stroke-width="2"/>
+            <text x="24" y="126" fill="#005EB8" font-size="12" font-weight="800">PHASE 1 ｜ 第 1–30 天（本週即刻啟動）</text>
+            <text x="24" y="156" fill="#051C2C" font-size="18" font-weight="900">免費 AMI 健檢 ✕ 補助核對</text>
+            <line x1="24" y1="174" x2="352" y2="174" stroke="#BAE6FD"/>
+            <text x="24" y="206" fill="#051C2C" font-size="13" font-weight="700">1. 取得貴司電費單與台電 AMI CSV</text>
+            <text x="24" y="228" fill="#475569" font-size="12">   現場匯入進金生算力平台，產出專屬 18 頁財模</text>
+            <text x="24" y="262" fill="#051C2C" font-size="13" font-weight="700">2. 鎖定國產鋰系電芯補助資格</text>
+            <text x="24" y="284" fill="#475569" font-size="12">   對照經濟部每 MWh 500 萬要點與申請上限</text>
+            <text x="24" y="318" fill="#051C2C" font-size="13" font-weight="700">3. 廠區現勘與併網點容量盤點</text>
+            <text x="24" y="340" fill="#005EB8" font-size="12" font-weight="700">   交付：客製化投資決策書與零首付試算</text>
+
+            <!-- Phase 2 Card -->
+            <rect x="404" y="92" width="376" height="278" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="428" y="126" fill="#0A2540" font-size="12" font-weight="800">PHASE 2 ｜ 第 31–60 天（融資與驗證）</text>
+            <text x="428" y="156" fill="#051C2C" font-size="18" font-weight="900">融資送審 ✕ 驗證排程鎖定</text>
+            <line x1="428" y1="174" x2="756" y2="174" stroke="#D8E0E9"/>
+            <text x="428" y="206" fill="#051C2C" font-size="13" font-weight="700">1. 銀行專案融資 70% 送件核貸</text>
+            <text x="428" y="228" fill="#475569" font-size="12">   檢附四大可融資性檢核報告與壓力測試</text>
+            <text x="428" y="262" fill="#051C2C" font-size="13" font-weight="700">2. 能源署補助申請與標檢局檢測預約</text>
+            <text x="428" y="284" fill="#475569" font-size="12">   銜接國家儲能系統檢測中心 360 度電測試</text>
+            <text x="428" y="318" fill="#051C2C" font-size="13" font-weight="700">3. 簽訂 EPC 統包與聚合商代操合約</text>
+            <text x="428" y="340" fill="#0A2540" font-size="12" font-weight="700">   交付：融資核准函、補助核定與開工時程</text>
+
+            <!-- Phase 3 Card -->
+            <rect x="808" y="92" width="376" height="278" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="832" y="126" fill="#b45309" font-size="12" font-weight="800">PHASE 3 ｜ 第 61–90 天+（建置與收租）</text>
+            <text x="832" y="156" fill="#051C2C" font-size="18" font-weight="900">併網商轉 ✕ 五重收益啟動</text>
+            <line x1="832" y1="174" x2="1160" y2="174" stroke="#D8E0E9"/>
+            <text x="832" y="206" fill="#051C2C" font-size="13" font-weight="700">1. 標準儲能櫃進場安裝與消防驗收</text>
+            <text x="832" y="228" fill="#475569" font-size="12">   完成 EMS 與廠區總表通訊聯調測試</text>
+            <text x="832" y="262" fill="#051C2C" font-size="13" font-weight="700">2. 上線執行套利、DR 2h 與契約削峰</text>
+            <text x="832" y="284" fill="#475569" font-size="12">   同步接入聚合商平台開始賺取即時備轉費</text>
+            <text x="832" y="318" fill="#051C2C" font-size="13" font-weight="700">3. 領取補助款並啟動 15 年維運保固</text>
+            <text x="832" y="340" fill="#b45309" font-size="12" font-weight="700">   交付：首月電費節省對帳單與收租報表</text>
+
+            <!-- Bottom CTA Banner -->
+            <defs>
+              <linearGradient id="cta-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#051C2C"/>
+                <stop offset="100%" stop-color="#051C2C"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="394" width="1184" height="114" rx="16" fill="url(#cta-grad)"/>
+            <rect x="28" y="422" width="56" height="56" rx="12" fill="#005EB8" stroke="#00A3E0" stroke-width="1.5"/>
+            <text x="56" y="461" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="900">A</text>
+            <text x="104" y="444" fill="#ffffff" font-size="20" font-weight="900">進金生能源服務股份有限公司 (股票代號：6692)</text>
+            <text x="104" y="472" fill="#BAE6FD" font-size="13.5">即刻預約「貴司專屬 15 年錶後儲能免費精算」— 只需提供最近一期電費單或台電 AMI 需量檔</text>
+
+            <rect x="920" y="422" width="236" height="56" rx="12" fill="#d97706"/>
+            <text x="1038" y="447" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">立即開啟即時算力平台</text>
+            <text x="1038" y="466" text-anchor="middle" fill="#fef3c7" font-size="11.5">現場 Live Demo 試算 IRR →</text>
+          </svg>
+        </div>
+
+        <div class="mk-footer">
+          <span>Source: 進金生能源服務 (6692) 場域經濟與儲能事業部標準業務推案 SOP</span>
+          <span>ACMEPOINT 6692 ｜ Confidential ｜ 14 / 14</span>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ==================== SPEAKER NOTES DRAWER ==================== -->
+  <div id="notes-drawer">
+    <div class="max-w-7xl mx-auto grid grid-cols-12 gap-5 items-start">
+      <div class="col-span-2 border-r border-slate-700 pr-4">
+        <div class="text-[11px] text-[#00A3E0] font-bold uppercase tracking-wider">本頁建議節奏</div>
+        <div id="note-time" class="text-2xl font-black text-white tabular-nums mt-0.5">0:30</div>
+        <div class="text-[11px] text-slate-400 mt-2">累計已簡報時間</div>
+        <div class="flex items-center gap-2 mt-1">
+          <span id="live-timer" class="text-base font-bold text-amber-400 tabular-nums">00:00</span>
+          <button onclick="toggleTimer()" id="btn-timer" class="px-2 py-0.5 text-[11px] rounded bg-[#005EB8] hover:bg-[#0A2540] text-white font-semibold">開始計時</button>
+          <button onclick="resetTimer()" class="px-1.5 py-0.5 text-[11px] rounded bg-slate-700 hover:bg-slate-600 text-slate-300">重設</button>
+        </div>
+      </div>
+      <div class="col-span-10 grid grid-cols-3 gap-4 text-xs leading-relaxed">
+        <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700">
+          <div class="text-[#00A3E0] font-bold mb-1">① 本頁結論 (Opening)</div>
+          <div id="note-conclusion" class="text-slate-200"></div>
+        </div>
+        <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700">
+          <div class="text-amber-400 font-bold mb-1">② 關鍵論述補充 (Detail)</div>
+          <div id="note-detail" class="text-slate-200"></div>
+        </div>
+        <div class="bg-slate-800/80 p-3 rounded-lg border border-slate-700">
+          <div class="text-cyan-400 font-bold mb-1">③ 下一頁轉場 (Transition)</div>
+          <div id="note-next" class="text-slate-200"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE PROGRESS BAR ==================== -->
+  <div class="progress-bar-track">
+    <div id="progress-fill" class="progress-bar-fill" style="width: 7.14%"></div>
+  </div>
+
+  <!-- ==================== BOTTOM CONTROL BAR ==================== -->
+  <footer id="control-bar">
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#005EB8] hover:bg-[#0A2540] text-white text-xs font-bold transition shadow">
+        <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+        <span>返回算力平台</span>
+      </a>
+      <span class="hidden md:inline text-xs text-slate-400 font-medium" id="slide-title-indicator">01 / 14 ｜ 封面</span>
+    </div>
+
+    <!-- Center Navigation -->
+    <div class="flex items-center gap-2">
+      <button onclick="prevSlide()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1 transition" title="上一頁 (←)">
+        <i data-lucide="chevron-left" class="w-4 h-4"></i> 上一頁
+      </button>
+      <span id="slide-counter" class="px-3 py-1 rounded-md bg-slate-900 border border-slate-700 text-xs font-bold text-[#00A3E0] tabular-nums">1 / 14</span>
+      <button onclick="nextSlide()" class="px-3 py-1.5 rounded-lg bg-[#005EB8] hover:bg-[#2251FF] text-white text-xs font-semibold flex items-center gap-1 transition" title="下一頁 (→ / Space)">
+        下一頁 <i data-lucide="chevron-right" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- Right Utilities -->
+    <div class="flex items-center gap-2">
+      <button onclick="downloadCurrentSvg()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-[#00A3E0] text-xs font-semibold flex items-center gap-1.5 transition" title="下載本頁向量 SVG 圖片">
+        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">下載本頁 SVG</span>
+      </button>
+      <button onclick="toggleNotes()" id="btn-notes" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition" title="開關 15 分鐘講稿與計時器 (N)">
+        <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">講稿 (N)</span>
+      </button>
+      <button onclick="toggleGrid()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition" title="14 頁總覽 (G)">
+        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i>
+        <span class="hidden sm:inline">總覽 (G)</span>
+      </button>
+      <button onclick="window.print()" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center gap-1.5 transition" title="列印或另存 PDF">
+        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+        <span class="hidden lg:inline">PDF</span>
+      </button>
+      <button onclick="toggleFullscreen()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition" title="全螢幕 (F)">
+        <i data-lucide="maximize" class="w-4 h-4"></i>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== GRID OVERVIEW MODAL ==================== -->
+  <div id="grid-modal" onclick="if(event.target===this) toggleGrid()">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex items-center justify-between mb-6 text-white">
+        <div>
+          <h3 class="text-xl font-black">進金生能源 6692 ｜ 15 分鐘麥肯錫簡報全覽（14 頁）</h3>
+          <p class="text-xs text-slate-400 mt-1">點擊任意卡片立即跳轉至該投影片</p>
+        </div>
+        <button onclick="toggleGrid()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-bold">關閉 (ESC)</button>
+      </div>
+      <div id="grid-cards" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let currentIndex = 0;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+
+    function fitStage() {
+      const wrapper = document.getElementById('stage-wrapper');
+      const viewport = document.getElementById('slide-viewport');
+      const pad = 28;
+      const availW = wrapper.clientWidth - pad;
+      const availH = wrapper.clientHeight - pad;
+      const scale = Math.min(availW / 1280, availH / 720, 1.35);
+      viewport.style.transform = `scale(${scale})`;
+    }
+
+    function showSlide(idx) {
+      if (idx < 0) idx = 0;
+      if (idx >= slides.length) idx = slides.length - 1;
+      currentIndex = idx;
+
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+
+      const active = slides[currentIndex];
+      const num = String(currentIndex + 1).padStart(2, '0');
+      document.getElementById('slide-counter').textContent = `${currentIndex + 1} / ${slides.length}`;
+      document.getElementById('slide-title-indicator').textContent = `${num} / ${slides.length} ｜ ${active.dataset.title || ''}`;
+      document.getElementById('progress-fill').style.width = `${((currentIndex + 1) / slides.length) * 100}%`;
+
+      // Update speaker notes
+      document.getElementById('note-time').textContent = active.dataset.time || '1:00';
+      document.getElementById('note-conclusion').textContent = active.dataset.notesConclusion || '';
+      document.getElementById('note-detail').textContent = active.dataset.notesDetail || '';
+      document.getElementById('note-next').textContent = active.dataset.notesNext || '';
+
+      window.location.hash = `slide-${currentIndex + 1}`;
+    }
+
+    function nextSlide() { showSlide(currentIndex + 1); }
+    function prevSlide() { showSlide(currentIndex - 1); }
+
+    function toggleNotes() {
+      document.body.classList.toggle('notes-open');
+      const btn = document.getElementById('btn-notes');
+      btn.classList.toggle('bg-[#005EB8]', document.body.classList.contains('notes-open'));
+      btn.classList.toggle('text-white', document.body.classList.contains('notes-open'));
+      setTimeout(fitStage, 50);
+    }
+
+    function toggleGrid() {
+      const modal = document.getElementById('grid-modal');
+      modal.classList.toggle('open');
+      if (modal.classList.contains('open')) renderGrid();
+    }
+
+    function renderGrid() {
+      const container = document.getElementById('grid-cards');
+      container.innerHTML = slides.map((s, i) => {
+        const isCurrent = i === currentIndex;
+        return `
+          <div onclick="showSlide(${i}); toggleGrid();" class="cursor-pointer p-4 rounded-xl border transition ${isCurrent ? 'bg-[#051C2C] border-[#00A3E0]' : 'bg-slate-900 border-slate-700 hover:border-[#00A3E0]'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-bold ${isCurrent ? 'bg-[#00A3E0] text-[#051C2C]' : 'bg-slate-800 text-[#00A3E0]'}">Slide ${String(i + 1).padStart(2, '0')}</span>
+              <span class="text-[11px] text-amber-400 font-semibold">⏱ ${s.dataset.time}</span>
+            </div>
+            <div class="text-sm font-bold text-white leading-snug">${s.dataset.title}</div>
+            <div class="text-xs text-slate-400 mt-2 line-clamp-2">${s.dataset.notesConclusion}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.();
+      } else {
+        document.exitFullscreen?.();
+      }
+    }
+
+    function downloadCurrentSvg() {
+      const active = slides[currentIndex];
+      const svgEl = active.querySelector('svg.slide-svg');
+      if (!svgEl) return;
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      const styleEl = document.createElementNS('http://www.w3.org/2000/svg', 'style');
+      styleEl.textContent = "text { font-family: 'Noto Sans TC', system-ui, sans-serif; }";
+      clone.insertBefore(styleEl, clone.firstChild);
+
+      const blob = new Blob([new XMLSerializer().serializeToString(clone)], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ACMEPOINT_6692_Slide_${String(currentIndex + 1).padStart(2, '0')}.svg`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById('btn-timer');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = '繼續計時';
+      } else {
+        btn.textContent = '暫停';
+        timerInterval = setInterval(() => {
+          elapsedSeconds++;
+          const m = String(Math.floor(elapsedSeconds / 60)).padStart(2, '0');
+          const s = String(elapsedSeconds % 60).padStart(2, '0');
+          document.getElementById('live-timer').textContent = `${m}:${s}`;
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+      elapsedSeconds = 0;
+      document.getElementById('live-timer').textContent = '00:00';
+      document.getElementById('btn-timer').textContent = '開始計時';
+    }
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); prevSlide(); }
+      else if (e.key === 'Home') { showSlide(0); }
+      else if (e.key === 'End') { showSlide(slides.length - 1); }
+      else if (e.key === 'n' || e.key === 'N') { toggleNotes(); }
+      else if (e.key === 'g' || e.key === 'G') { toggleGrid(); }
+      else if (e.key === 'f' || e.key === 'F') { toggleFullscreen(); }
+      else if (e.key === 'Escape') {
+        document.getElementById('grid-modal').classList.remove('open');
+      }
+    });
+
+    window.addEventListener('resize', fitStage);
+
+    // Init
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const match = window.location.hash.match(/^#slide-(\d+)$/);
+      const initial = match ? Math.max(0, Math.min(slides.length - 1, parseInt(match[1], 10) - 1)) : 0;
+      showSlide(initial);
+      fitStage();
+    });
+  </script>
+</body>
+</html>

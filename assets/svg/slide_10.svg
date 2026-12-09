@@ -1,0 +1,57 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Top Goal Banner -->
+            <rect x="242" y="6" width="700" height="72" rx="12" fill="#005EB8"/>
+            <text x="592" y="36" text-anchor="middle" fill="#E6F0FA" font-size="12" font-weight="700">第三方公信力背書 ➔ 專案融資風險溢價最小化</text>
+            <text x="592" y="62" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">兼顧「廠區絕對安全」與「國際認可低成本認證」</text>
+
+            <!-- Upward Arrows from 3 Pillars -->
+            <path d="M190 132 L190 102 L420 102 L420 82" fill="none" stroke="#005EB8" stroke-width="2" stroke-dasharray="4 3"/>
+            <path d="M592 132 L592 82" fill="none" stroke="#005EB8" stroke-width="2.5"/>
+            <path d="M994 132 L994 102 L764 102 L764 82" fill="none" stroke="#005EB8" stroke-width="2" stroke-dasharray="4 3"/>
+
+            <!-- Pillar 1: 24 National Standards -->
+            <rect x="0" y="136" width="376" height="370" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="0" y="136" width="376" height="10" rx="4" fill="#0A2540"/>
+            <text x="24" y="176" fill="#0A2540" font-size="12" font-weight="800">支柱 01 ｜ 標準體系完備</text>
+            <text x="24" y="224" fill="#051C2C" font-size="40" font-weight="900">24 <tspan font-size="18" font-weight="700">部國家標準</tspan></text>
+            <line x1="24" y1="246" x2="352" y2="246" stroke="#D8E0E9"/>
+            <text x="24" y="278" fill="#051C2C" font-size="13.5" font-weight="700">✓ 從「電池」推進至「系統整合」</text>
+            <text x="24" y="302" fill="#475569" font-size="12.5">涵蓋電芯、電池模組到整櫃系統全類別</text>
+            <text x="24" y="340" fill="#051C2C" font-size="13.5" font-weight="700">✓ 截至 114 年全面調和國際標準</text>
+            <text x="24" y="364" fill="#475569" font-size="12.5">與國際安全與性能規範無縫同步</text>
+            <rect x="24" y="408" width="328" height="74" rx="10" fill="#F4F6F9" stroke="#cbd5e1"/>
+            <text x="40" y="434" fill="#0A2540" font-size="12" font-weight="800">對客戶效益：</text>
+            <text x="40" y="458" fill="#475569" font-size="12">廠務與工安部門審查有法可循，大幅縮短</text>
+            <text x="40" y="474" fill="#475569" font-size="12">內部風險評估與消防核備溝通成本。</text>
+
+            <!-- Pillar 2: 360kWh National Lab (HERO) -->
+            <rect x="404" y="136" width="376" height="370" rx="14" fill="#E6F0FA" stroke="#005EB8" stroke-width="2"/>
+            <rect x="404" y="136" width="376" height="10" rx="4" fill="#005EB8"/>
+            <text x="428" y="176" fill="#005EB8" font-size="12" font-weight="800">支柱 02 ｜ 在地大容量測試能量躍升</text>
+            <text x="428" y="224" fill="#005EB8" font-size="40" font-weight="900">360 <tspan font-size="18" font-weight="700">度電實驗室</tspan></text>
+            <line x1="428" y1="246" x2="756" y2="246" stroke="#BAE6FD"/>
+            <text x="428" y="278" fill="#051C2C" font-size="13.5" font-weight="800">✓ 補足 100 度電以上大容量檢測缺口</text>
+            <text x="428" y="302" fill="#334155" font-size="12.5">完整涵蓋進金生 261kWh 標準儲能櫃</text>
+            <text x="428" y="340" fill="#051C2C" font-size="13.5" font-weight="800">✓ 國內唯一具備「燃燒測試」能力</text>
+            <text x="428" y="364" fill="#334155" font-size="12.5">可執行落下、穿刺、燃燒三大極限試驗</text>
+            <rect x="428" y="408" width="328" height="74" rx="10" fill="#005EB8"/>
+            <text x="444" y="434" fill="#fbbf24" font-size="12" font-weight="800">關鍵里程碑（115 / 2026 年啟用）：</text>
+            <text x="444" y="458" fill="#ffffff" font-size="12">「國家儲能系統檢測中心」正式提供服務，</text>
+            <text x="444" y="474" fill="#E6F0FA" font-size="12">告別過往大容量系統必送海外的瓶頸。</text>
+
+            <!-- Pillar 3: Cost & Time Reduction -->
+            <rect x="808" y="136" width="376" height="370" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="808" y="136" width="376" height="10" rx="4" fill="#d97706"/>
+            <text x="832" y="176" fill="#b45309" font-size="12" font-weight="800">支柱 03 ｜ 成本與時程雙重紅利</text>
+            <text x="832" y="224" fill="#d97706" font-size="40" font-weight="900">-50%<tspan font-size="18" font-weight="700"> 檢測費用</tspan></text>
+            <line x1="832" y1="246" x2="1160" y2="246" stroke="#D8E0E9"/>
+            <text x="832" y="278" fill="#051C2C" font-size="13.5" font-weight="700">✓ 在地檢測省下 50%+ 費用與船運時間</text>
+            <text x="832" y="302" fill="#475569" font-size="12.5">免除跨國送樣排隊，加快案場商轉收租</text>
+            <text x="832" y="340" fill="#051C2C" font-size="13.5" font-weight="700">✓ 國際合作確保測試報告獲國際認可</text>
+            <text x="832" y="364" fill="#475569" font-size="12.5">一次在地檢驗，同步滿足外資銀行與產險要求</text>
+            <rect x="832" y="408" width="328" height="74" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+            <text x="848" y="434" fill="#92400e" font-size="12" font-weight="800">進金生工程管理行動：</text>
+            <text x="848" y="458" fill="#78350f" font-size="12">提前追蹤並預約國家檢測中心排程，確保</text>
+            <text x="848" y="474" fill="#78350f" font-size="12">補助申請與案場併網時程無縫接軌。</text>
+          </svg>

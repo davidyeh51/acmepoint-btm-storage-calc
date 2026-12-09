@@ -1,0 +1,87 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Top Row: S -> C -> Q -->
+            <!-- S: Situation -->
+            <rect x="0" y="10" width="368" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="0" y="10" width="368" height="38" rx="12" fill="#f1f5f9"/>
+            <rect x="0" y="36" width="368" height="12" fill="#f1f5f9"/>
+            <circle cx="24" cy="29" r="11" fill="#475569"/>
+            <text x="24" y="33" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">S</text>
+            <text x="44" y="34" fill="#051C2C" font-size="14" font-weight="800">背景現況 (Situation)</text>
+            <text x="20" y="76" fill="#1e293b" font-size="13" font-weight="700">• 能源躍居「AI 五層蛋糕」最底層瓶頸</text>
+            <text x="20" y="100" fill="#475569" font-size="12">  高階製造、半導體與資料中心用電密度激增</text>
+            <text x="20" y="132" fill="#1e293b" font-size="13" font-weight="700">• 用電大戶條款與淨零轉型雙重法規到位</text>
+            <text x="20" y="156" fill="#475569" font-size="12">  契約容量 800kW 以上面臨義務建置與減碳壓力</text>
+            <text x="20" y="184" fill="#64748b" font-size="11">來源：安永台灣 (2026)、經濟部能源署</text>
+
+            <!-- Arrow S -> C -->
+            <path d="M376 105 L402 105 M394 97 L403 105 L394 113" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- C: Complication -->
+            <rect x="408" y="10" width="368" height="190" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="408" y="10" width="368" height="38" rx="12" fill="#fef3c7"/>
+            <rect x="408" y="36" width="368" height="12" fill="#fef3c7"/>
+            <circle cx="432" cy="29" r="11" fill="#d97706"/>
+            <text x="432" y="33" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">C</text>
+            <text x="452" y="34" fill="#92400e" font-size="14" font-weight="800">核心衝突 (Complication)</text>
+            <text x="428" y="76" fill="#1e293b" font-size="13" font-weight="700">• 光電集中白天，供電壓力移往傍晚夜尖峰</text>
+            <text x="428" y="100" fill="#475569" font-size="12">  夜尖峰電價飆至 NT$ 6.5–9.0/度，超約罰款 2–3 倍</text>
+            <text x="428" y="132" fill="#1e293b" font-size="13" font-weight="700">• 傳統單一「節費」思維無法突破 CAPEX 門檻</text>
+            <text x="428" y="156" fill="#475569" font-size="12">  純套利 IRR 僅 ~20%，缺乏系統化融資驗證機制</text>
+            <text x="428" y="184" fill="#92400e" font-size="11" font-weight="600">痛點：若無多重收益與政策補助，企業觀望難下手</text>
+
+            <!-- Arrow C -> Q -->
+            <path d="M784 105 L810 105 M802 97 L811 105 L802 113" fill="none" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Q: Question -->
+            <rect x="816" y="10" width="368" height="190" rx="12" fill="#ffffff" stroke="#005EB8" stroke-width="1.5"/>
+            <rect x="816" y="10" width="368" height="38" rx="12" fill="#E6F0FA"/>
+            <rect x="816" y="36" width="368" height="12" fill="#E6F0FA"/>
+            <circle cx="840" cy="29" r="11" fill="#005EB8"/>
+            <text x="840" y="33" text-anchor="middle" fill="#fff" font-size="12" font-weight="800">Q</text>
+            <text x="860" y="34" fill="#0A2540" font-size="14" font-weight="800">關鍵提問 (Key Question)</text>
+            <text x="836" y="84" fill="#051C2C" font-size="15" font-weight="800">用電大戶如何用最低自籌資金，</text>
+            <text x="836" y="110" fill="#005EB8" font-size="15" font-weight="800">將表後儲能轉化為「低風險、</text>
+            <text x="836" y="136" fill="#005EB8" font-size="15" font-weight="800">可融資、兩年回本」的獲利資產？</text>
+            <text x="836" y="176" fill="#475569" font-size="12">→ 需同時解決：收益模型 × 融資槓桿 × 安全驗證</text>
+
+            <!-- Downward Pyramid Connector -->
+            <path d="M592 206 L592 240 M582 230 L592 242 L602 230" fill="none" stroke="#005EB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- A: Answer Banner (Hero Teal Dark Gradient) -->
+            <defs>
+              <linearGradient id="ans-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#051C2C"/>
+                <stop offset="100%" stop-color="#051C2C"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="248" width="1184" height="260" rx="16" fill="url(#ans-grad)"/>
+            <circle cx="34" cy="284" r="14" fill="#00A3E0"/>
+            <text x="34" y="289" text-anchor="middle" fill="#051C2C" font-size="14" font-weight="900">A</text>
+            <text x="58" y="290" fill="#ffffff" font-size="17" font-weight="800">進金生能源 6692 策略解方 (Answer)：三引擎驅動表後儲能資產化</text>
+
+            <!-- 3 Pillars inside Answer -->
+            <!-- Pillar 1 -->
+            <rect x="24" y="312" width="366" height="176" rx="12" fill="rgba(255,255,255,0.07)" stroke="rgba(45,212,191,0.35)" stroke-width="1.2"/>
+            <text x="44" y="340" fill="#7DD3FC" font-size="12" font-weight="700">引擎 01 ｜ 收益最大化 (Value Stacking)</text>
+            <text x="44" y="378" fill="#ffffff" font-size="30" font-weight="900">44.81% <tspan font-size="14" font-weight="600" fill="#BAE6FD">基準 IRR</tspan></text>
+            <text x="44" y="408" fill="#D8E0E9" font-size="12.5">• 2 台標準櫃 (250kW/522kWh) 為黃金配置</text>
+            <text x="44" y="432" fill="#D8E0E9" font-size="12.5">• 電價套利＋日選 2h DR＋聚合即時備轉</text>
+            <text x="44" y="456" fill="#94a3b8" font-size="12">• 前 7 年年淨流入 90–103 萬，2.3 年靜態回本</text>
+
+            <!-- Pillar 2 (Amber Hero) -->
+            <rect x="409" y="312" width="366" height="176" rx="12" fill="rgba(217,119,6,0.14)" stroke="rgba(251,191,36,0.6)" stroke-width="1.5"/>
+            <text x="429" y="340" fill="#fcd34d" font-size="12" font-weight="700">引擎 02 ｜ 政策槓桿 (Zero-Down CAPEX)</text>
+            <text x="429" y="378" fill="#fbbf24" font-size="30" font-weight="900">80%+ <tspan font-size="14" font-weight="600" fill="#fde68a">補助後 IRR</tspan></text>
+            <text x="429" y="408" fill="#fffbeb" font-size="12.5">• 採用國產鋰系電芯：每 MWh 補助 500 萬元</text>
+            <text x="429" y="432" fill="#fffbeb" font-size="12.5">• 2 台機組獲補 261 萬，全額覆蓋 30% 自籌款</text>
+            <text x="429" y="456" fill="#fde68a" font-size="12">• 達成「近零首付」建置，回收期壓縮至 1.2 年內</text>
+
+            <!-- Pillar 3 -->
+            <rect x="794" y="312" width="366" height="176" rx="12" fill="rgba(255,255,255,0.07)" stroke="rgba(45,212,191,0.35)" stroke-width="1.2"/>
+            <text x="814" y="340" fill="#7DD3FC" font-size="12" font-weight="700">引擎 03 ｜ 驗證與算力 (Bankability)</text>
+            <text x="814" y="378" fill="#ffffff" font-size="30" font-weight="900">50%+ <tspan font-size="14" font-weight="600" fill="#BAE6FD">檢測費降幅</tspan></text>
+            <text x="814" y="408" fill="#D8E0E9" font-size="12.5">• 24 部國家標準＋360 度電在地燃燒檢測中心</text>
+            <text x="814" y="432" fill="#D8E0E9" font-size="12.5">• 專案融資 70%（年息 2%、7 年本利攤還）</text>
+            <text x="814" y="456" fill="#94a3b8" font-size="12">• 進金生專屬 AMI 算力平台即時產出 18 頁財模</text>
+          </svg>

@@ -1,0 +1,68 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Left Panel: AI 5-Layer Cake -->
+            <rect x="0" y="8" width="560" height="500" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="28" y="42" fill="#051C2C" font-size="16" font-weight="800">AI 產業「五層蛋糕」架構：能源為不可迴避之底層瓶頸</text>
+            <text x="28" y="64" fill="#64748b" font-size="12">高密度算力與冷卻需求，使電力管理從營運費用升級為資本競爭力</text>
+
+            <!-- Layer 5: Applications -->
+            <rect x="130" y="96" width="300" height="56" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="280" y="120" text-anchor="middle" fill="#475569" font-size="14" font-weight="700">L5 ｜ 應用層 (Applications)</text>
+            <text x="280" y="139" text-anchor="middle" fill="#64748b" font-size="11">企業 AI 代理、智慧製造、金融醫療服務</text>
+
+            <!-- Layer 4: Models -->
+            <rect x="105" y="164" width="350" height="56" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="280" y="188" text-anchor="middle" fill="#475569" font-size="14" font-weight="700">L4 ｜ 模型層 (AI Models)</text>
+            <text x="280" y="207" text-anchor="middle" fill="#64748b" font-size="11">大型語言模型、多模態基礎模型</text>
+
+            <!-- Layer 3: Infrastructure -->
+            <rect x="80" y="232" width="400" height="56" rx="10" fill="#D8E0E9" stroke="#94a3b8" stroke-width="1.2"/>
+            <text x="280" y="256" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">L3 ｜ 基礎設施層 (Cloud &amp; Data Centers)</text>
+            <text x="280" y="275" text-anchor="middle" fill="#475569" font-size="11">AI 伺服器叢集、高密度冷卻與不斷電系統</text>
+
+            <!-- Layer 2: Chips -->
+            <rect x="55" y="300" width="450" height="56" rx="10" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2"/>
+            <text x="280" y="324" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">L2 ｜ 晶片層 (Semiconductors &amp; GPU)</text>
+            <text x="280" y="343" text-anchor="middle" fill="#334155" font-size="11">先進製程晶圓代工、封測與 AI 加速卡</text>
+
+            <!-- Layer 1: ENERGY (HERO HIGHLIGHT) -->
+            <rect x="28" y="370" width="504" height="114" rx="12" fill="#005EB8" stroke="#0A2540" stroke-width="2"/>
+            <rect x="44" y="384" width="96" height="22" rx="11" fill="#fbbf24"/>
+            <text x="92" y="399" text-anchor="middle" fill="#051C2C" font-size="11" font-weight="800">核心質變底層</text>
+            <text x="152" y="401" fill="#ffffff" font-size="17" font-weight="900">L1 ｜ 能源層 (Energy &amp; BTM Storage)</text>
+            <text x="44" y="432" fill="#E6F0FA" font-size="12.5" font-weight="600">• 電力供應穩定度直接決定算力擴張與資本市場評價</text>
+            <text x="44" y="454" fill="#E6F0FA" font-size="12.5" font-weight="600">• 企業由「被動承受電價」轉向「主動儲能調度與融資資產化」</text>
+
+            <!-- Center Connecting Arrow -->
+            <path d="M568 258 L614 258 M604 248 L615 258 L604 268" fill="none" stroke="#005EB8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- Right Panel: 3 Layers of Smart Grid Investment -->
+            <rect x="624" y="8" width="560" height="500" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="652" y="42" fill="#051C2C" font-size="16" font-weight="800">智慧電網三大投資層次：重心正式延伸至「用電端」</text>
+            <text x="652" y="64" fill="#64748b" font-size="12">從政府與台電主導，全面擴展至民間企業與金融機構共同參與</text>
+
+            <!-- Tier 1: Generation -->
+            <rect x="652" y="96" width="504" height="100" rx="10" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <rect x="652" y="96" width="8" height="100" rx="4" fill="#94a3b8"/>
+            <text x="676" y="124" fill="#475569" font-size="14" font-weight="800">第一層：發電端（傳統供給主導）</text>
+            <text x="676" y="148" fill="#64748b" font-size="12.5">• 低碳發電、太陽光電、離岸風電與燃氣機組</text>
+            <text x="676" y="172" fill="#64748b" font-size="12.5">• 限制：再生能源間歇性高，無法單獨解決區域尖峰瓶頸</text>
+
+            <!-- Tier 2: Grid -->
+            <rect x="652" y="214" width="504" height="100" rx="10" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <rect x="652" y="214" width="8" height="100" rx="4" fill="#64748b"/>
+            <text x="676" y="242" fill="#334155" font-size="14" font-weight="800">第二層：電網端（表前集中式儲能）</text>
+            <text x="676" y="266" fill="#475569" font-size="12.5">• 大型表前儲能提供頻率調整 (dReg)、電能移轉 (E-dReg)</text>
+            <text x="676" y="290" fill="#475569" font-size="12.5">• 限制：併網點飽和、土地取得不易，距終端企業負載遙遠</text>
+
+            <!-- Tier 3: Behind the Meter (HERO HIGHLIGHT) -->
+            <rect x="652" y="332" width="504" height="152" rx="12" fill="#E6F0FA" stroke="#005EB8" stroke-width="2"/>
+            <rect x="652" y="332" width="10" height="152" rx="4" fill="#005EB8"/>
+            <rect x="1032" y="346" width="108" height="24" rx="12" fill="#005EB8"/>
+            <text x="1086" y="362" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">企業決策主戰場</text>
+            <text x="678" y="364" fill="#005EB8" font-size="16" font-weight="900">第三層：用電端（表後儲能 BTM ✕ EMS ✕ 微電網）</text>
+            <text x="678" y="394" fill="#051C2C" font-size="13" font-weight="700">✓ 貼近實際負載：時間電價管理、削峰填谷、最高需量控制</text>
+            <text x="678" y="420" fill="#051C2C" font-size="13" font-weight="700">✓ 參與電力市場：需量反應 (DR) 與聚合商即時備轉輔助服務</text>
+            <text x="678" y="446" fill="#051C2C" font-size="13" font-weight="700">✓ 營運韌性＋融資化：停電備援關鍵設備，轉型可融資基礎資產</text>
+            <text x="678" y="470" fill="#005EB8" font-size="11.5" font-weight="600">→ 進金生能源 6692 聚焦深耕賽道：用電大戶全生命週期 BTM 規劃</text>
+          </svg>

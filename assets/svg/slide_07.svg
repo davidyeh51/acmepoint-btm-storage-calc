@@ -1,0 +1,85 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Heatmap Table Container -->
+            <rect x="0" y="6" width="800" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="24" y="36" fill="#051C2C" font-size="14.5" font-weight="800">基準情境 6×3 運營策略 IRR 熱力矩陣（1,000kW➔900kW・高壓二段式・C26）</text>
+
+            <!-- Table Header -->
+            <rect x="20" y="52" width="760" height="44" rx="8" fill="#051C2C"/>
+            <text x="38" y="79" fill="#ffffff" font-size="12.5" font-weight="700">運營價值堆疊策略</text>
+            <text x="415" y="79" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="700">1 台 (261kWh)</text>
+            <text x="565" y="79" text-anchor="middle" fill="#7DD3FC" font-size="13" font-weight="800">★ 2 台 (522kWh)</text>
+            <text x="710" y="79" text-anchor="middle" fill="#cbd5e1" font-size="12.5" font-weight="700">3 台 (783kWh)</text>
+
+            <!-- Row 1 -->
+            <rect x="20" y="106" width="760" height="58" rx="8" fill="#F4F6F9"/>
+            <text x="38" y="132" fill="#334155" font-size="13" font-weight="700">1. 純電價套利（單純移峰）</text>
+            <text x="38" y="150" fill="#64748b" font-size="11">僅執行離峰充、夜尖峰放</text>
+            <rect x="355" y="114" width="120" height="42" rx="6" fill="#D8E0E9"/><text x="415" y="140" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">21.05%</text>
+            <rect x="505" y="114" width="120" height="42" rx="6" fill="#D8E0E9"/><text x="565" y="140" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">20.35%</text>
+            <rect x="650" y="114" width="120" height="42" rx="6" fill="#D8E0E9"/><text x="710" y="140" text-anchor="middle" fill="#334155" font-size="15" font-weight="700">19.34%</text>
+
+            <!-- Row 2 -->
+            <rect x="20" y="172" width="760" height="58" rx="8" fill="#ffffff"/>
+            <text x="38" y="198" fill="#334155" font-size="13" font-weight="700">2. 電價套利 ＋ 日選 2h DR</text>
+            <text x="38" y="216" fill="#64748b" font-size="11">疊加台電 2 小時抑低回饋 (+3.1% IRR)</text>
+            <rect x="355" y="180" width="120" height="42" rx="6" fill="#E6F0FA"/><text x="415" y="206" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="700">24.37%</text>
+            <rect x="505" y="180" width="120" height="42" rx="6" fill="#E6F0FA"/><text x="565" y="206" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="700">23.49%</text>
+            <rect x="650" y="180" width="120" height="42" rx="6" fill="#E6F0FA"/><text x="710" y="206" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="700">22.28%</text>
+
+            <!-- Row 3 -->
+            <rect x="20" y="238" width="760" height="58" rx="8" fill="#F4F6F9"/>
+            <text x="38" y="264" fill="#334155" font-size="13" font-weight="700">3. 電價套利 ＋ 即時備轉 (單一)</text>
+            <text x="38" y="282" fill="#64748b" font-size="11">單一用戶自投 ETP (+6.3% IRR)</text>
+            <rect x="355" y="246" width="120" height="42" rx="6" fill="#BAE6FD"/><text x="415" y="272" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="800">27.56%</text>
+            <rect x="505" y="246" width="120" height="42" rx="6" fill="#BAE6FD"/><text x="565" y="272" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="800">26.69%</text>
+            <rect x="650" y="246" width="120" height="42" rx="6" fill="#BAE6FD"/><text x="710" y="272" text-anchor="middle" fill="#0A2540" font-size="15" font-weight="800">25.40%</text>
+
+            <!-- Row 4 -->
+            <rect x="20" y="304" width="760" height="58" rx="8" fill="#ffffff"/>
+            <text x="38" y="330" fill="#005EB8" font-size="13" font-weight="800">4. 電價套利 ＋ 即時備轉 (聚合)</text>
+            <text x="38" y="348" fill="#005EB8" font-size="11" font-weight="600">聚合商規模效應，IRR 暴漲 +15.5%</text>
+            <rect x="355" y="312" width="120" height="42" rx="6" fill="#00A3E0"/><text x="415" y="338" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">37.10%</text>
+            <rect x="505" y="312" width="120" height="42" rx="6" fill="#00A3E0"/><text x="565" y="338" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">35.89%</text>
+            <rect x="650" y="312" width="120" height="42" rx="6" fill="#00A3E0"/><text x="710" y="338" text-anchor="middle" fill="#ffffff" font-size="15" font-weight="800">34.19%</text>
+
+            <!-- Row 5 -->
+            <rect x="20" y="370" width="760" height="58" rx="8" fill="#F4F6F9"/>
+            <text x="38" y="396" fill="#334155" font-size="13" font-weight="700">5. 套利 ＋ 日選 2h ＋ 即時 (單一)</text>
+            <text x="38" y="414" fill="#64748b" font-size="11">三合一單一投標模式</text>
+            <rect x="355" y="378" width="120" height="42" rx="6" fill="#00A3E0"/><text x="415" y="404" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">35.25%</text>
+            <rect x="505" y="378" width="120" height="42" rx="6" fill="#00A3E0"/><text x="565" y="404" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">34.20%</text>
+            <rect x="650" y="378" width="120" height="42" rx="6" fill="#00A3E0"/><text x="710" y="404" text-anchor="middle" fill="#051C2C" font-size="15" font-weight="800">32.74%</text>
+
+            <!-- Row 6 (HERO OPTIMAL) -->
+            <rect x="20" y="436" width="760" height="62" rx="8" fill="#E6F0FA" stroke="#005EB8" stroke-width="2"/>
+            <text x="38" y="463" fill="#005EB8" font-size="13.5" font-weight="900">6. 套利 ＋ 日選 2h ＋ 即時 (聚合) 🏆</text>
+            <text x="38" y="483" fill="#0A2540" font-size="11" font-weight="700">全價值堆疊最優解（較純套利 +24.5% IRR）</text>
+            <rect x="355" y="445" width="120" height="44" rx="6" fill="#005EB8"/><text x="415" y="473" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">46.22%</text>
+            <!-- GOLDEN CELL -->
+            <rect x="502" y="443" width="126" height="48" rx="8" fill="#d97706" stroke="#fef3c7" stroke-width="2"/>
+            <text x="565" y="473" text-anchor="middle" fill="#ffffff" font-size="18" font-weight="900">44.81%</text>
+            <rect x="650" y="445" width="120" height="44" rx="6" fill="#005EB8"/><text x="710" y="473" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="900">42.84%</text>
+
+            <!-- Right Panel: McKinsey So-What Insights -->
+            <rect x="822" y="6" width="362" height="162" rx="14" fill="#051C2C"/>
+            <text x="846" y="36" fill="#fbbf24" font-size="12" font-weight="800">關鍵發現 01 ｜ 聚合商超額紅利</text>
+            <text x="846" y="78" fill="#ffffff" font-size="34" font-weight="900">+15.5%<tspan font-size="18" fill="#fbbf24"> ~ 24.5%</tspan></text>
+            <text x="846" y="108" fill="#cbd5e1" font-size="12.5">聚合商統籌投標具規模效應與調度彈性，</text>
+            <text x="846" y="130" fill="#cbd5e1" font-size="12.5">扣除分成後淨收益仍較單一用戶翻倍，</text>
+            <text x="846" y="152" fill="#7DD3FC" font-size="12.5" font-weight="700">直接拉升整體 IRR 近 10+ 個百分點。</text>
+
+            <rect x="822" y="184" width="362" height="154" rx="14" fill="#ffffff" stroke="#005EB8" stroke-width="1.5"/>
+            <text x="846" y="214" fill="#005EB8" font-size="12" font-weight="800">關鍵發現 02 ｜ 為何主推「2 台機組」？</text>
+            <text x="846" y="244" fill="#051C2C" font-size="13.5" font-weight="800">IRR (44.81%) ✕ 絕對淨現值 (NPV) 黃金點</text>
+            <text x="846" y="272" fill="#475569" font-size="12">• 1 台 IRR 雖高 1.4%，但總收益規模較小</text>
+            <text x="846" y="294" fill="#475569" font-size="12">• 2 台 (522kWh) 年收益破 200 萬、償債期</text>
+            <text x="846" y="316" fill="#005EB8" font-size="12" font-weight="700">  年淨流入即破百萬，最受企業 CFO 青睞。</text>
+
+            <rect x="822" y="354" width="362" height="156" rx="14" fill="#E6F0FA" stroke="#BAE6FD" stroke-width="1.5"/>
+            <text x="846" y="384" fill="#0A2540" font-size="12" font-weight="800">業務提案決策準則 (Rule of Thumb)</text>
+            <text x="846" y="414" fill="#051C2C" font-size="12.5" font-weight="700">1. 絕不報「純套利」方案（競爭力不足）</text>
+            <text x="846" y="440" fill="#051C2C" font-size="12.5" font-weight="700">2. 標配「套利＋日選 2h＋聚合即時備轉」</text>
+            <text x="846" y="466" fill="#051C2C" font-size="12.5" font-weight="700">3. 800–1,500kW 大戶優先鎖定 2 台標準櫃</text>
+            <text x="846" y="492" fill="#005EB8" font-size="11.5" font-weight="600">→ 現場可用進金生算力平台依實測 AMI 即時重算</text>
+          </svg>

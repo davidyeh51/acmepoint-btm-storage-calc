@@ -1,0 +1,69 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Timeline Top Bar -->
+            <line x1="60" y1="54" x2="1124" y2="54" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+            <line x1="60" y1="54" x2="410" y2="54" stroke="#005EB8" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- Phase 1 Dot -->
+            <circle cx="190" cy="54" r="18" fill="#005EB8"/>
+            <text x="190" y="59" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">30D</text>
+            <!-- Phase 2 Dot -->
+            <circle cx="592" cy="54" r="18" fill="#0A2540"/>
+            <text x="592" y="59" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">60D</text>
+            <!-- Phase 3 Dot -->
+            <circle cx="994" cy="54" r="18" fill="#d97706"/>
+            <text x="994" y="59" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="900">90D</text>
+
+            <!-- Phase 1 Card -->
+            <rect x="0" y="92" width="376" height="278" rx="14" fill="#E6F0FA" stroke="#005EB8" stroke-width="2"/>
+            <text x="24" y="126" fill="#005EB8" font-size="12" font-weight="800">PHASE 1 ｜ 第 1–30 天（本週即刻啟動）</text>
+            <text x="24" y="156" fill="#051C2C" font-size="18" font-weight="900">免費 AMI 健檢 ✕ 補助核對</text>
+            <line x1="24" y1="174" x2="352" y2="174" stroke="#BAE6FD"/>
+            <text x="24" y="206" fill="#051C2C" font-size="13" font-weight="700">1. 取得貴司電費單與台電 AMI CSV</text>
+            <text x="24" y="228" fill="#475569" font-size="12">   現場匯入進金生算力平台，產出專屬 18 頁財模</text>
+            <text x="24" y="262" fill="#051C2C" font-size="13" font-weight="700">2. 鎖定國產鋰系電芯補助資格</text>
+            <text x="24" y="284" fill="#475569" font-size="12">   對照經濟部每 MWh 500 萬要點與申請上限</text>
+            <text x="24" y="318" fill="#051C2C" font-size="13" font-weight="700">3. 廠區現勘與併網點容量盤點</text>
+            <text x="24" y="340" fill="#005EB8" font-size="12" font-weight="700">   交付：客製化投資決策書與零首付試算</text>
+
+            <!-- Phase 2 Card -->
+            <rect x="404" y="92" width="376" height="278" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="428" y="126" fill="#0A2540" font-size="12" font-weight="800">PHASE 2 ｜ 第 31–60 天（融資與驗證）</text>
+            <text x="428" y="156" fill="#051C2C" font-size="18" font-weight="900">融資送審 ✕ 驗證排程鎖定</text>
+            <line x1="428" y1="174" x2="756" y2="174" stroke="#D8E0E9"/>
+            <text x="428" y="206" fill="#051C2C" font-size="13" font-weight="700">1. 銀行專案融資 70% 送件核貸</text>
+            <text x="428" y="228" fill="#475569" font-size="12">   檢附四大可融資性檢核報告與壓力測試</text>
+            <text x="428" y="262" fill="#051C2C" font-size="13" font-weight="700">2. 能源署補助申請與標檢局檢測預約</text>
+            <text x="428" y="284" fill="#475569" font-size="12">   銜接國家儲能系統檢測中心 360 度電測試</text>
+            <text x="428" y="318" fill="#051C2C" font-size="13" font-weight="700">3. 簽訂 EPC 統包與聚合商代操合約</text>
+            <text x="428" y="340" fill="#0A2540" font-size="12" font-weight="700">   交付：融資核准函、補助核定與開工時程</text>
+
+            <!-- Phase 3 Card -->
+            <rect x="808" y="92" width="376" height="278" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="832" y="126" fill="#b45309" font-size="12" font-weight="800">PHASE 3 ｜ 第 61–90 天+（建置與收租）</text>
+            <text x="832" y="156" fill="#051C2C" font-size="18" font-weight="900">併網商轉 ✕ 五重收益啟動</text>
+            <line x1="832" y1="174" x2="1160" y2="174" stroke="#D8E0E9"/>
+            <text x="832" y="206" fill="#051C2C" font-size="13" font-weight="700">1. 標準儲能櫃進場安裝與消防驗收</text>
+            <text x="832" y="228" fill="#475569" font-size="12">   完成 EMS 與廠區總表通訊聯調測試</text>
+            <text x="832" y="262" fill="#051C2C" font-size="13" font-weight="700">2. 上線執行套利、DR 2h 與契約削峰</text>
+            <text x="832" y="284" fill="#475569" font-size="12">   同步接入聚合商平台開始賺取即時備轉費</text>
+            <text x="832" y="318" fill="#051C2C" font-size="13" font-weight="700">3. 領取補助款並啟動 15 年維運保固</text>
+            <text x="832" y="340" fill="#b45309" font-size="12" font-weight="700">   交付：首月電費節省對帳單與收租報表</text>
+
+            <!-- Bottom CTA Banner -->
+            <defs>
+              <linearGradient id="cta-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#051C2C"/>
+                <stop offset="100%" stop-color="#051C2C"/>
+              </linearGradient>
+            </defs>
+            <rect x="0" y="394" width="1184" height="114" rx="16" fill="url(#cta-grad)"/>
+            <rect x="28" y="422" width="56" height="56" rx="12" fill="#005EB8" stroke="#00A3E0" stroke-width="1.5"/>
+            <text x="56" y="461" text-anchor="middle" fill="#ffffff" font-size="28" font-weight="900">A</text>
+            <text x="104" y="444" fill="#ffffff" font-size="20" font-weight="900">進金生能源服務股份有限公司 (股票代號：6692)</text>
+            <text x="104" y="472" fill="#BAE6FD" font-size="13.5">即刻預約「貴司專屬 15 年錶後儲能免費精算」— 只需提供最近一期電費單或台電 AMI 需量檔</text>
+
+            <rect x="920" y="422" width="236" height="56" rx="12" fill="#d97706"/>
+            <text x="1038" y="447" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="900">立即開啟即時算力平台</text>
+            <text x="1038" y="466" text-anchor="middle" fill="#fef3c7" font-size="11.5">現場 Live Demo 試算 IRR →</text>
+          </svg>

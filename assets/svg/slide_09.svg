@@ -1,0 +1,65 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Left Side: As-Is (No Subsidy) -->
+            <rect x="0" y="10" width="540" height="496" rx="14" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+            <rect x="0" y="10" width="540" height="48" rx="14" fill="#f1f5f9"/>
+            <rect x="0" y="42" width="540" height="16" fill="#f1f5f9"/>
+            <text x="28" y="41" fill="#475569" font-size="16" font-weight="800">基準方案 (As-Is)：無政策補助（進口或未申請）</text>
+
+            <!-- Metrics Grid As-Is -->
+            <text x="28" y="92" fill="#64748b" font-size="12.5" font-weight="700">2 台標準櫃 (0.522 MWh) 自有資金投入 (30% Equity)</text>
+            <rect x="28" y="106" width="484" height="58" rx="10" fill="#F4F6F9" stroke="#cbd5e1"/>
+            <text x="48" y="142" fill="#334155" font-size="24" font-weight="900">NT$ 156.6 萬</text>
+            <text x="492" y="140" text-anchor="end" fill="#64748b" font-size="12.5">需企業自籌全額 30% 首付</text>
+
+            <text x="28" y="198" fill="#64748b" font-size="12.5" font-weight="700">政府設備補助款</text>
+            <rect x="28" y="212" width="484" height="50" rx="10" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="48" y="243" fill="#94a3b8" font-size="20" font-weight="800">NT$ 0 元</text>
+
+            <text x="28" y="296" fill="#64748b" font-size="12.5" font-weight="700">專案內部報酬率 (IRR) 與回收年限</text>
+            <rect x="28" y="310" width="234" height="92" rx="10" fill="#f1f5f9"/>
+            <text x="46" y="338" fill="#64748b" font-size="12">專案 IRR</text>
+            <text x="46" y="382" fill="#334155" font-size="32" font-weight="900">44.81%</text>
+
+            <rect x="278" y="310" width="234" height="92" rx="10" fill="#f1f5f9"/>
+            <text x="296" y="338" fill="#64748b" font-size="12">靜態投資回收期</text>
+            <text x="296" y="382" fill="#334155" font-size="32" font-weight="900">2.3 <tspan font-size="16">年</tspan></text>
+
+            <rect x="28" y="424" width="484" height="58" rx="10" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="48" y="458" fill="#64748b" font-size="13">財務評估：已具高度投資吸引力，但仍須編列期初 CAPEX 預算</text>
+
+            <!-- Center Transformation Arrow -->
+            <circle cx="592" cy="258" r="34" fill="#d97706"/>
+            <text x="592" y="253" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="900">疊加</text>
+            <text x="592" y="271" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="800">補助</text>
+
+            <!-- Right Side: To-Be (With MOEA 5M/MWh Subsidy - HERO) -->
+            <rect x="644" y="10" width="540" height="496" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+            <rect x="644" y="10" width="540" height="48" rx="14" fill="#005EB8"/>
+            <rect x="644" y="42" width="540" height="16" fill="#005EB8"/>
+            <text x="672" y="41" fill="#ffffff" font-size="16" font-weight="900">殺手級方案 (To-Be)：國產電芯 ＋ 經濟部補助 🏆</text>
+
+            <!-- Metrics Grid To-Be -->
+            <text x="672" y="92" fill="#92400e" font-size="12.5" font-weight="800">政府補助試算：0.522 MWh × 500 萬元/MWh</text>
+            <rect x="672" y="106" width="484" height="58" rx="10" fill="#d97706"/>
+            <text x="692" y="143" fill="#ffffff" font-size="26" font-weight="900">+ NT$ 261.0 萬</text>
+            <text x="1136" y="141" text-anchor="end" fill="#fef3c7" font-size="12.5" font-weight="700">直接補助現金折抵 CAPEX</text>
+
+            <text x="672" y="198" fill="#005EB8" font-size="12.5" font-weight="800">淨自有資金出資額（補助 261 萬 &gt; 自籌 156.6 萬）</text>
+            <rect x="672" y="212" width="484" height="50" rx="10" fill="#E6F0FA" stroke="#005EB8" stroke-width="1.8"/>
+            <text x="692" y="244" fill="#005EB8" font-size="22" font-weight="900">近「零首付」出資上馬！</text>
+            <text x="1136" y="243" text-anchor="end" fill="#0A2540" font-size="12" font-weight="700">打破大戶 CAPEX 心理門檻</text>
+
+            <text x="672" y="296" fill="#92400e" font-size="12.5" font-weight="800">專案內部報酬率 (IRR) 與回收年限爆發</text>
+            <rect x="672" y="310" width="234" height="92" rx="10" fill="#051C2C"/>
+            <text x="690" y="338" fill="#7DD3FC" font-size="12" font-weight="700">補助後專案 IRR</text>
+            <text x="690" y="382" fill="#fbbf24" font-size="34" font-weight="900">80%+</text>
+
+            <rect x="922" y="310" width="234" height="92" rx="10" fill="#051C2C"/>
+            <text x="940" y="338" fill="#7DD3FC" font-size="12" font-weight="700">靜態投資回收期</text>
+            <text x="940" y="382" fill="#ffffff" font-size="32" font-weight="900">&lt; 1.2 <tspan font-size="16" fill="#7DD3FC">年</tspan></text>
+
+            <rect x="672" y="424" width="484" height="58" rx="10" fill="#ffffff" stroke="#fbbf24" stroke-width="1.5"/>
+            <text x="692" y="449" fill="#92400e" font-size="12.5" font-weight="800">★ 申請關鍵門檻（採購策略必看）：</text>
+            <text x="692" y="470" fill="#475569" font-size="12">須採用「國內產製鋰系電池芯」儲能設備，鎖定工業區/科學園區用戶。</text>
+          </svg>

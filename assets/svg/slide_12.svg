@@ -1,0 +1,79 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Left: BCG 2x2 Matrix SVG -->
+            <rect x="0" y="6" width="620" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="26" y="36" fill="#051C2C" font-size="14.5" font-weight="800">台灣用電大戶錶後儲能 2×2 目標客群定位矩陣</text>
+
+            <!-- Y Axis Label -->
+            <text x="24" y="270" text-anchor="middle" fill="#005EB8" font-size="12" font-weight="800" transform="rotate(-90, 24, 270)">電力品質與瞬時尖峰敏感度（高 ↑）</text>
+            <!-- X Axis Label -->
+            <text x="330" y="496" text-anchor="middle" fill="#005EB8" font-size="12" font-weight="800">契約容量規模與用電大戶義務壓力（高 →）</text>
+
+            <!-- Matrix Grid (x: 56..596, y: 56..464) -->
+            <!-- Q2 Top-Left: Metal / Machinery -->
+            <rect x="56" y="56" width="264" height="198" rx="10" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.2"/>
+            <text x="74" y="84" fill="#0A2540" font-size="13.5" font-weight="800">機械零組件 / 金屬加工</text>
+            <text x="74" y="106" fill="#64748b" font-size="11.5">單班或兩班制 (08:00–17:00)</text>
+            <rect x="74" y="122" width="110" height="24" rx="12" fill="#D8E0E9"/>
+            <text x="129" y="138" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">建議 1–2 台櫃</text>
+            <text x="74" y="172" fill="#334155" font-size="12">• 痛點：下班前夜尖峰電價高昂</text>
+            <text x="74" y="194" fill="#334155" font-size="12">• 主打：夜尖峰套利＋日選 2h DR</text>
+            <text x="74" y="220" fill="#005EB8" font-size="11.5" font-weight="700">IRR 最高 (44.8%–46.2%)</text>
+
+            <!-- Q1 Top-Right: Semiconductor / AI Data Center (HERO) -->
+            <rect x="332" y="56" width="264" height="198" rx="10" fill="#E6F0FA" stroke="#005EB8" stroke-width="2.2"/>
+            <rect x="498" y="66" width="88" height="22" rx="11" fill="#005EB8"/>
+            <text x="542" y="81" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">★ 優先攻堅</text>
+            <text x="350" y="84" fill="#005EB8" font-size="13.5" font-weight="900">半導體 / 封測 / AI 中心</text>
+            <text x="350" y="106" fill="#0A2540" font-size="11.5">24H 三班連續・高底載＋短時抽載</text>
+            <rect x="350" y="122" width="110" height="24" rx="12" fill="#005EB8"/>
+            <text x="405" y="138" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">建議 2–3 台櫃</text>
+            <text x="350" y="172" fill="#051C2C" font-size="12" font-weight="600">• 痛點：電網壓降即造成晶圓報廢</text>
+            <text x="350" y="194" fill="#051C2C" font-size="12" font-weight="600">• 主打：削峰＋備轉＋廠內 UPS 緩衝</text>
+            <text x="350" y="220" fill="#d97706" font-size="11.5" font-weight="800">兼具 ESG 資產化與不斷電韌性</text>
+
+            <!-- Q3 Bottom-Left: Commercial / Medium Factory -->
+            <rect x="56" y="266" width="264" height="198" rx="10" fill="#F4F6F9" stroke="#D8E0E9" stroke-width="1"/>
+            <text x="74" y="294" fill="#64748b" font-size="13.5" font-weight="800">中小型商辦 / 一般製造</text>
+            <text x="74" y="316" fill="#94a3b8" font-size="11.5">契約容量 &lt; 800kW，無強制義務</text>
+            <rect x="74" y="332" width="110" height="24" rx="12" fill="#f1f5f9"/>
+            <text x="129" y="348" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">觀察 / 1 台切入</text>
+            <text x="74" y="382" fill="#64748b" font-size="12">• 策略：待第二階段標準化量產切入</text>
+            <text x="74" y="404" fill="#64748b" font-size="12">• 透過聚合商打包多案場共享效益</text>
+
+            <!-- Q4 Bottom-Right: Chemical / Plastic / Traditional Heavy -->
+            <rect x="332" y="266" width="264" height="198" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <text x="350" y="294" fill="#92400e" font-size="13.5" font-weight="900">化纖 / 塑膠 / 傳統製造大戶</text>
+            <text x="350" y="316" fill="#b45309" font-size="11.5">經常契約龐大・面臨 10% 義務壓力</text>
+            <rect x="350" y="332" width="124" height="24" rx="12" fill="#d97706"/>
+            <text x="412" y="348" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">建議 3 台以上併聯</text>
+            <text x="350" y="382" fill="#78350f" font-size="12" font-weight="600">• 痛點：缺屋頂種綠電、不願繳代金</text>
+            <text x="350" y="404" fill="#78350f" font-size="12" font-weight="600">• 主打：義務抵減＋聚合備轉＋補助</text>
+            <text x="350" y="430" fill="#b45309" font-size="11.5" font-weight="800">3 台可獲經濟部補助達 391.5 萬</text>
+
+            <!-- Right Panel: Tailored Sales Pitch Playbook -->
+            <rect x="642" y="6" width="542" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="668" y="38" fill="#051C2C" font-size="15" font-weight="800">業務團隊實戰破冰話術 (Tailored Sales Playbook)</text>
+            <text x="668" y="58" fill="#64748b" font-size="12">對準客戶 CFO 與廠務長的真實痛點，一句話切中要害</text>
+
+            <!-- Pitch 1 -->
+            <rect x="668" y="82" width="490" height="126" rx="12" fill="#E6F0FA" stroke="#005EB8" stroke-width="1.5"/>
+            <text x="688" y="110" fill="#005EB8" font-size="13.5" font-weight="900">🎯 半導體 / 封測 / 高階電子（對廠務長＋CFO）</text>
+            <text x="688" y="138" fill="#051C2C" font-size="13" font-weight="600">「這套系統不只每年幫廠區省下並賺進 200 萬電費，</text>
+            <text x="688" y="160" fill="#051C2C" font-size="13" font-weight="600">更能充當毫秒級廠內 UPS 緩衝，預防電網瞬時壓降導</text>
+            <text x="688" y="182" fill="#005EB8" font-size="13" font-weight="800">致千萬晶圓報廢——加上政府補助，幾乎零首付上線。」</text>
+
+            <!-- Pitch 2 -->
+            <rect x="668" y="224" width="490" height="126" rx="12" fill="#F4F6F9" stroke="#cbd5e1" stroke-width="1.5"/>
+            <text x="688" y="252" fill="#0A2540" font-size="13.5" font-weight="900">🎯 金屬加工 / 機械零組件（對老闆＋財務長）</text>
+            <text x="688" y="280" fill="#051C2C" font-size="13" font-weight="600">「貴司白天運作、下午 4–6 點最貴的夜尖峰剛好在趕工；</text>
+            <text x="688" y="302" fill="#051C2C" font-size="13" font-weight="600">我們用深夜 2 元低價蓄電、下午尖峰放電並參加日選 2h，</text>
+            <text x="688" y="324" fill="#0A2540" font-size="13" font-weight="800">1–2 台櫃體就能創造 44.8% IRR，不影響任何產線排程。」</text>
+
+            <!-- Pitch 3 -->
+            <rect x="668" y="366" width="490" height="126" rx="12" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+            <text x="688" y="394" fill="#92400e" font-size="13.5" font-weight="900">🎯 化纖 / 塑膠 / 傳統製造（對總經理＋永續長）</text>
+            <text x="688" y="422" fill="#051C2C" font-size="13" font-weight="600">「別再煩惱屋頂結構不夠蓋太陽能或白白繳交大戶代金！</text>
+            <text x="688" y="444" fill="#051C2C" font-size="13" font-weight="600">直接裝表後儲能履行 10% 用電大戶義務，同時讓聚合商</text>
+            <text x="688" y="466" fill="#b45309" font-size="13" font-weight="800">幫您每天上電力交易平台收租，法遵直接變成獲利中心。」</text>
+          </svg>

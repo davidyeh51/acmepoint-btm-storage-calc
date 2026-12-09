@@ -1,0 +1,100 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Left: Waterfall Stacking Chart (2 Units = 250kW / 522kWh) -->
+            <rect x="0" y="6" width="660" height="504" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="28" y="38" fill="#051C2C" font-size="15" font-weight="800">2 台標準儲能櫃 (250kW / 522kWh) 年度多元收益堆疊瀑布圖</text>
+            <text x="28" y="58" fill="#64748b" font-size="12">單位：新台幣萬元 / 年（基準情境：經常契約 1,000kW ➔ 900kW）</text>
+
+            <!-- Y axis baseline -->
+            <line x1="64" y1="436" x2="630" y2="436" stroke="#94a3b8" stroke-width="1.5"/>
+            <line x1="64" y1="356" x2="630" y2="356" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="64" y1="276" x2="630" y2="276" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="64" y1="196" x2="630" y2="196" stroke="#f1f5f9" stroke-width="1"/>
+            <line x1="64" y1="116" x2="630" y2="116" stroke="#f1f5f9" stroke-width="1"/>
+
+            <text x="54" y="440" text-anchor="end" fill="#64748b" font-size="11">0</text>
+            <text x="54" y="360" text-anchor="end" fill="#64748b" font-size="11">50萬</text>
+            <text x="54" y="280" text-anchor="end" fill="#64748b" font-size="11">100萬</text>
+            <text x="54" y="200" text-anchor="end" fill="#64748b" font-size="11">150萬</text>
+            <text x="54" y="120" text-anchor="end" fill="#64748b" font-size="11">200萬</text>
+
+            <!-- Bar 1: TOU Arbitrage (120w -> height 192px, y=244) -->
+            <rect x="86" y="244" width="84" height="192" rx="6" fill="#005EB8"/>
+            <text x="128" y="234" text-anchor="middle" fill="#005EB8" font-size="13" font-weight="800">114–125萬</text>
+            <text x="128" y="458" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="700">① 電價套利</text>
+            <text x="128" y="474" text-anchor="middle" fill="#64748b" font-size="10">底盤收益</text>
+
+            <!-- Connector 1->2 -->
+            <line x1="170" y1="244" x2="198" y2="244" stroke="#94a3b8" stroke-dasharray="3 2"/>
+
+            <!-- Bar 2: DR 2h (+12.5w -> 20px, y=224) -->
+            <rect x="198" y="220" width="84" height="24" rx="4" fill="#00A3E0"/>
+            <text x="240" y="210" text-anchor="middle" fill="#005EB8" font-size="12.5" font-weight="800">+12–13萬</text>
+            <text x="240" y="458" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="700">② 日選2h DR</text>
+            <text x="240" y="474" text-anchor="middle" fill="#64748b" font-size="10">抑低回饋</text>
+
+            <!-- Connector 2->3 -->
+            <line x1="282" y1="220" x2="310" y2="220" stroke="#94a3b8" stroke-dasharray="3 2"/>
+
+            <!-- Bar 3: Aggregator Spinning Reserve (+40w -> 64px, y=156) AMBER HERO -->
+            <rect x="310" y="156" width="84" height="64" rx="4" fill="#d97706"/>
+            <text x="352" y="146" text-anchor="middle" fill="#b45309" font-size="13" font-weight="900">+37–42萬</text>
+            <text x="352" y="458" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="800">③ 聚合備轉</text>
+            <text x="352" y="474" text-anchor="middle" fill="#d97706" font-size="10" font-weight="700">關鍵超額增益</text>
+
+            <!-- Connector 3->4 -->
+            <line x1="394" y1="156" x2="422" y2="156" stroke="#94a3b8" stroke-dasharray="3 2"/>
+
+            <!-- Bar 4: Peak Shaving (+28w -> 45px, y=111) -->
+            <rect x="422" y="111" width="84" height="45" rx="4" fill="#0A2540"/>
+            <text x="464" y="101" text-anchor="middle" fill="#0A2540" font-size="12.5" font-weight="800">+28萬+</text>
+            <text x="464" y="458" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="700">④ 契約削峰</text>
+            <text x="464" y="474" text-anchor="middle" fill="#64748b" font-size="10">基本費＋防罰</text>
+
+            <!-- Connector 4->Total -->
+            <line x1="506" y1="111" x2="534" y2="111" stroke="#94a3b8" stroke-dasharray="3 2"/>
+
+            <!-- Bar 5: Total (~205w -> 325px, y=111) -->
+            <rect x="534" y="111" width="86" height="325" rx="6" fill="#051C2C"/>
+            <text x="577" y="100" text-anchor="middle" fill="#051C2C" font-size="14" font-weight="900">202–215萬</text>
+            <text x="577" y="268" text-anchor="middle" fill="#7DD3FC" font-size="14" font-weight="800">總年收益</text>
+            <text x="577" y="288" text-anchor="middle" fill="#ffffff" font-size="12">破 200 萬/年</text>
+            <text x="577" y="458" text-anchor="middle" fill="#051C2C" font-size="11.5" font-weight="800">年度合計</text>
+            <text x="577" y="474" text-anchor="middle" fill="#005EB8" font-size="10" font-weight="700">＋⑤ 義務抵減</text>
+
+            <!-- Right Side: 5 Value Stacking Cards -->
+            <!-- Card 1 -->
+            <rect x="684" y="6" width="500" height="88" rx="10" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="684" y="6" width="8" height="88" rx="4" fill="#005EB8"/>
+            <text x="708" y="34" fill="#051C2C" font-size="14" font-weight="800">1. 時間電價差套利 (TOU Arbitrage)</text>
+            <text x="708" y="56" fill="#475569" font-size="12">深夜離峰充電、16:00–22:00 放電，90% RTE 下每日穩定收割價差。</text>
+            <text x="708" y="76" fill="#005EB8" font-size="11.5" font-weight="700">公式：S = E_discharge × P_peak − (E_discharge / 0.9) × P_off-peak</text>
+
+            <!-- Card 2 -->
+            <rect x="684" y="108" width="500" height="88" rx="10" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="684" y="108" width="8" height="88" rx="4" fill="#00A3E0"/>
+            <text x="708" y="136" fill="#051C2C" font-size="14" font-weight="800">2. 日選 2 小時需量反應 (DR 2h)</text>
+            <text x="708" y="158" fill="#475569" font-size="12">夏月 18:00–20:00 儲能放電頂替台電受電，不影響工廠產線正常運作。</text>
+            <text x="708" y="178" fill="#005EB8" font-size="11.5" font-weight="700">雙重回饋：基本電費扣減 ＋ 流動電費抑低補貼 (NT$ 10–12/度)</text>
+
+            <!-- Card 3 (AMBER HIGHLIGHT) -->
+            <rect x="684" y="210" width="500" height="96" rx="10" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+            <rect x="684" y="210" width="8" height="96" rx="4" fill="#d97706"/>
+            <text x="708" y="238" fill="#92400e" font-size="14" font-weight="900">3. 電力交易平台即時備轉（聚合商模式為關鍵！）</text>
+            <text x="708" y="260" fill="#78350f" font-size="12">待機餘量掛單台電 ETP，提供 1–10 秒快速頻率響應賺取容量＋效能費。</text>
+            <text x="708" y="284" fill="#b45309" font-size="12" font-weight="800">★ 單一用戶僅 18–19 萬/年 vs. 聚合商模式躍升至 37–42 萬/年 (2× 爆發)</text>
+
+            <!-- Card 4 -->
+            <rect x="684" y="320" width="500" height="88" rx="10" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <rect x="684" y="320" width="8" height="88" rx="4" fill="#0A2540"/>
+            <text x="708" y="348" fill="#051C2C" font-size="14" font-weight="800">4. 契約容量優化削峰 (Peak Shaving)</text>
+            <text x="708" y="370" fill="#475569" font-size="12">EMS 即時偵測總表瞬間尖峰並放電削平，安全調降經常契約 (1000➔900kW)。</text>
+            <text x="708" y="390" fill="#0A2540" font-size="11.5" font-weight="700">每 kW 月省 NT$ 236.2 基本費，徹底杜絕 2–3 倍超約罰款</text>
+
+            <!-- Card 5 -->
+            <rect x="684" y="422" width="500" height="88" rx="10" fill="#E6F0FA" stroke="#005EB8" stroke-width="1.2"/>
+            <rect x="684" y="422" width="8" height="88" rx="4" fill="#005EB8"/>
+            <text x="708" y="450" fill="#005EB8" font-size="14" font-weight="800">5. 用電大戶條款義務抵減（400 小時義務時數型）</text>
+            <text x="708" y="472" fill="#334155" font-size="12">直接以表後儲能履行 10% 再生能源義務裝置容量，免去屋頂/找地蓋光電</text>
+            <text x="708" y="492" fill="#334155" font-size="12">或繳納代金之龐大沉沒成本，法遵與獲利一次到位。</text>
+          </svg>

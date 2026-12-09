@@ -1,0 +1,117 @@
+<svg viewBox="0 0 1184 520" xmlns="http://www.w3.org/2000/svg">
+  <style>text { font-family: 'Inter', 'Noto Sans TC', system-ui, sans-serif; }</style>
+            <!-- Top Financing Assumptions Strip -->
+            <rect x="0" y="4" width="1184" height="62" rx="10" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="24" y="29" fill="#005EB8" font-size="11.5" font-weight="800">專案融資結構</text>
+            <text x="24" y="50" fill="#051C2C" font-size="13.5" font-weight="800">30% 自籌 (-156.6萬) ＋ 70% 貸款</text>
+            <line x1="278" y1="16" x2="278" y2="54" stroke="#D8E0E9"/>
+            <text x="298" y="29" fill="#005EB8" font-size="11.5" font-weight="800">貸款條件 (PMT)</text>
+            <text x="298" y="50" fill="#051C2C" font-size="13.5" font-weight="800">年息 2.0% ｜ 7 年本利平均攤還</text>
+            <line x1="548" y1="16" x2="548" y2="54" stroke="#D8E0E9"/>
+            <text x="568" y="29" fill="#005EB8" font-size="11.5" font-weight="800">OPEX 維運保險</text>
+            <text x="568" y="50" fill="#051C2C" font-size="13.5" font-weight="800">固定 18萬/台 ＋ 變動 1% ＋ 保險 1.5%</text>
+            <line x1="872" y1="16" x2="872" y2="54" stroke="#D8E0E9"/>
+            <text x="892" y="29" fill="#005EB8" font-size="11.5" font-weight="800">稅務與折舊</text>
+            <text x="892" y="50" fill="#051C2C" font-size="13.5" font-weight="800">營所稅 20% ｜ 15 年直線折舊</text>
+
+            <!-- Main 15-Year FCFE Chart -->
+            <rect x="0" y="82" width="840" height="428" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="26" y="114" fill="#051C2C" font-size="15" font-weight="800">2 台機組（最優策略・無補助基準）15 年自由現金流 (FCFE) 演進圖</text>
+            <text x="26" y="134" fill="#64748b" font-size="12">單位：新台幣萬元 ｜ 長條圖：年度淨現金流 (FCFE) ｜ 折線圖：累計淨現金流</text>
+
+            <!-- Phase Backgrounds -->
+            <rect x="116" y="150" width="320" height="290" fill="#E6F0FA" opacity="0.5"/>
+            <text x="276" y="170" text-anchor="middle" fill="#005EB8" font-size="11.5" font-weight="800">第 1–7 年：營運＋償債期（年淨流入 90–103萬）</text>
+            <rect x="442" y="150" width="372" height="290" fill="#fefce8" opacity="0.45"/>
+            <text x="628" y="170" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="800">第 8–15 年：無負債純利期（年淨流入 118–135萬）</text>
+
+            <!-- Zero Baseline (y=360) -->
+            <line x1="60" y1="360" x2="818" y2="360" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="60" y1="290" x2="818" y2="290" stroke="#D8E0E9"/>
+            <line x1="60" y1="220" x2="818" y2="220" stroke="#D8E0E9"/>
+            <text x="52" y="425" text-anchor="end" fill="#dc2626" font-size="10.5">-160</text>
+            <text x="52" y="364" text-anchor="end" fill="#475569" font-size="10.5">0</text>
+            <text x="52" y="294" text-anchor="end" fill="#475569" font-size="10.5">+100</text>
+            <text x="52" y="224" text-anchor="end" fill="#475569" font-size="10.5">+200</text>
+
+            <!-- Bars Y0..Y15 (x step 45px, start x=74) -->
+            <!-- Y0: -156.6 (down 64px) -->
+            <rect x="74" y="360" width="28" height="64" rx="4" fill="#dc2626"/>
+            <text x="88" y="438" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="800">-157</text>
+
+            <!-- Y1..Y7 (around 90..103 -> height ~66..72px) -->
+            <rect x="120" y="288" width="28" height="72" rx="4" fill="#005EB8"/>
+            <rect x="165" y="290" width="28" height="70" rx="4" fill="#005EB8"/>
+            <rect x="210" y="292" width="28" height="68" rx="4" fill="#005EB8"/>
+            <rect x="255" y="294" width="28" height="66" rx="4" fill="#005EB8"/>
+            <rect x="300" y="295" width="28" height="65" rx="4" fill="#005EB8"/>
+            <rect x="345" y="296" width="28" height="64" rx="4" fill="#005EB8"/>
+            <rect x="390" y="298" width="28" height="62" rx="4" fill="#005EB8"/>
+
+            <!-- Y8..Y15 (135 down to 118 -> height 95 down to 82px) -->
+            <rect x="448" y="265" width="28" height="95" rx="4" fill="#d97706"/>
+            <rect x="493" y="267" width="28" height="93" rx="4" fill="#d97706"/>
+            <rect x="538" y="269" width="28" height="91" rx="4" fill="#d97706"/>
+            <rect x="583" y="271" width="28" height="89" rx="4" fill="#d97706"/>
+            <rect x="628" y="273" width="28" height="87" rx="4" fill="#d97706"/>
+            <rect x="673" y="275" width="28" height="85" rx="4" fill="#d97706"/>
+            <rect x="718" y="277" width="28" height="83" rx="4" fill="#d97706"/>
+            <rect x="763" y="279" width="28" height="81" rx="4" fill="#d97706"/>
+
+            <!-- Cumulative Cashflow Trend Line (Scaled visually) -->
+            <path d="M88 424 L134 385 L179 348 L224 316 L269 292 L314 274 L359 258 L404 244 L462 224 L507 208 L552 195 L597 184 L642 174 L687 166 L732 159 L777 152"
+                  fill="none" stroke="#051C2C" stroke-width="3" stroke-linecap="round"/>
+
+            <!-- Breakeven Marker (~Y2.3) -->
+            <circle cx="170" cy="356" r="6" fill="#10b981" stroke="#ffffff" stroke-width="2"/>
+            <rect x="134" y="218" width="132" height="32" rx="6" fill="#051C2C"/>
+            <text x="200" y="238" text-anchor="middle" fill="#7DD3FC" font-size="11.5" font-weight="800">★ 2.3 年靜態回本</text>
+            <line x1="180" y1="250" x2="170" y2="350" stroke="#10b981" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+            <!-- X Axis Year Labels -->
+            <text x="88" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y0</text>
+            <text x="134" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y1</text>
+            <text x="179" y="460" text-anchor="middle" fill="#10b981" font-size="10.5" font-weight="800">Y2</text>
+            <text x="224" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y3</text>
+            <text x="314" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y5</text>
+            <text x="404" y="460" text-anchor="middle" fill="#005EB8" font-size="10.5" font-weight="800">Y7</text>
+            <text x="462" y="460" text-anchor="middle" fill="#b45309" font-size="10.5" font-weight="800">Y8</text>
+            <text x="597" y="460" text-anchor="middle" fill="#64748b" font-size="10.5">Y11</text>
+            <text x="777" y="460" text-anchor="middle" fill="#051C2C" font-size="10.5" font-weight="800">Y15</text>
+
+            <!-- Legend -->
+            <rect x="74" y="478" width="12" height="12" rx="2" fill="#005EB8"/>
+            <text x="92" y="489" fill="#475569" font-size="11.5">償債期 FCFE</text>
+            <rect x="188" y="478" width="12" height="12" rx="2" fill="#d97706"/>
+            <text x="206" y="489" fill="#475569" font-size="11.5">無債純利期 FCFE</text>
+            <line x1="330" y1="484" x2="354" y2="484" stroke="#051C2C" stroke-width="3"/>
+            <text x="362" y="489" fill="#051C2C" font-size="11.5" font-weight="700">15 年累計自由現金流趨勢</text>
+
+            <!-- Right Panel: Year 1-7 Annual P&L Waterfall -->
+            <rect x="860" y="82" width="324" height="428" rx="14" fill="#ffffff" stroke="#D8E0E9" stroke-width="1.5"/>
+            <text x="884" y="114" fill="#051C2C" font-size="14.5" font-weight="800">單年損益與現金流拆解 (Y1–Y7)</text>
+            <text x="884" y="134" fill="#64748b" font-size="11.5">2 台標準櫃 (522kWh) 年度均值</text>
+
+            <rect x="884" y="154" width="276" height="46" rx="8" fill="#E6F0FA" stroke="#BAE6FD"/>
+            <text x="900" y="182" fill="#005EB8" font-size="13" font-weight="700">年度總營運收益</text>
+            <text x="1144" y="182" text-anchor="end" fill="#005EB8" font-size="16" font-weight="900">+208 萬</text>
+
+            <rect x="884" y="212" width="276" height="42" rx="8" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="900" y="238" fill="#475569" font-size="12.5">(-) OPEX 維運與保險</text>
+            <text x="1144" y="238" text-anchor="end" fill="#64748b" font-size="14" font-weight="700">-41 萬</text>
+
+            <rect x="884" y="264" width="276" height="42" rx="8" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="900" y="290" fill="#475569" font-size="12.5">(-) 銀行本利攤還 (前7年)</text>
+            <text x="1144" y="290" text-anchor="end" fill="#64748b" font-size="14" font-weight="700">-55 萬</text>
+
+            <rect x="884" y="316" width="276" height="42" rx="8" fill="#F4F6F9" stroke="#D8E0E9"/>
+            <text x="900" y="342" fill="#475569" font-size="12.5">(-) 營利事業所得稅 (20%)</text>
+            <text x="1144" y="342" text-anchor="end" fill="#64748b" font-size="14" font-weight="700">-16 萬</text>
+
+            <line x1="884" y1="374" x2="1160" y2="374" stroke="#051C2C" stroke-width="1.5"/>
+
+            <rect x="884" y="388" width="276" height="102" rx="10" fill="#051C2C"/>
+            <text x="902" y="414" fill="#7DD3FC" font-size="12" font-weight="700">稅後自由現金流 (FCFE)</text>
+            <text x="902" y="452" fill="#ffffff" font-size="28" font-weight="900">90–103 <tspan font-size="14" font-weight="600" fill="#BAE6FD">萬/年</tspan></text>
+            <text x="902" y="478" fill="#fbbf24" font-size="11.5" font-weight="700">第 8 年無債後躍升至 118–135 萬/年</text>
+          </svg>
